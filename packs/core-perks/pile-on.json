@@ -12,17 +12,15 @@
       "trait:pack-leader"
     ],
     "cost": 4,
-    "description": "<p>You give the order and designate an enemy. All Pack members that have the target within Reach may immediately use one Attack as a Free Action @Trait[interrupt]. The Pack Leader themselves may not benefit from this additional attack.</p>",
+    "description": "<p>You give the order and designate an enemy. All Pack members that have the target within Reach may immediately use one Attack as a Free Action @Trait[interrupt] against the specified target. The Pack Leader themselves may not benefit from this additional attack.</p>",
     "actions": [
       {
         "name": "Pile On!",
         "slug": "pile-on",
-        "description": "Effect: All Pack members that have the target within Reach may immediately use one Attack @Trait[interrupt]. The Pack Leader themselves may not benefit from this additional attack.</p>",
+        "description": "<p>You give the order and designate an enemy. All Pack members that have the target within Reach may immediately use one Attack as a Free Action @Trait[interrupt] against the specified target. The Pack Leader themselves may not benefit from this additional attack.</p>",
         "cost": {
           "activation": "complex",
-          "powerPoints": 7,
-          "delay": null,
-          "priority": null
+          "powerPoints": 7
         },
         "range": {
           "target": "creature",
@@ -31,9 +29,7 @@
         },
         "type": "generic",
         "traits": [],
-        "img": "systems/ptr2e/img/icons/feat_icon.webp",
-        "variant": null,
-        "ephemeralVariant": false
+        "img": "systems/ptr2e/img/perk-icons/Tactician.svg"
       }
     ],
     "slug": "pile-on",
@@ -44,31 +40,25 @@
     },
     "nodes": [
       {
+        "x": 148,
+        "y": 180,
+        "hidden": false,
+        "type": "normal",
         "connected": [
           "lead-from-behind",
           "synchronised-takedown",
           "packmarked"
         ],
         "config": {
-          "alpha": null,
-          "backgroundColor": "#808080",
-          "borderColor": null,
-          "borderWidth": null,
           "texture": "systems/ptr2e/img/perk-icons/Tactician.svg",
-          "tint": null,
-          "scale": null
+          "backgroundColor": null,
+          "borderColor": null,
+          "tint": null
         },
-        "hidden": false,
-        "type": "normal",
-        "x": 148,
-        "y": 180,
         "tier": null
       }
     ],
     "autoUnlock": [],
-    "originSlug": null,
-    "variant": null,
-    "mode": null,
     "global": true,
     "webs": [],
     "design": {
@@ -82,7 +72,8 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "traitWebs": []
   },
   "_id": "KXbyn4g4lS9uCkjq",
   "img": "systems/ptr2e/img/perk-icons/Tactician.svg",
