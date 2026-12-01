@@ -130,7 +130,12 @@ class ChangeModel<TSchema extends ChangeSchema = ChangeSchema> extends foundry.a
   }
 
   get actor() {
-    return (this.effect?.parent && this.effect?.targetsActor()) ? this.effect?.target : null;
+    const effect = this.effect;
+    return effect?.parent &&
+      typeof effect.targetsActor === "function" &&
+      effect.targetsActor()
+      ? effect.target
+      : null;
   }
 
   get item() {
