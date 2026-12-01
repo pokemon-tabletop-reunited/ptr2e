@@ -6,7 +6,7 @@
       "trait:wielder"
     ],
     "cost": 2,
-    "description": "<p>Gain a second Held Item slot.</p>",
+    "description": "<p>The user gains a second Held Item slot.</p><p>On their Activation (using a toggle), the user may Attack using both of their hands independently. When doing so, the user can Attack with each hand, using Struggle, Fling, or an Attack possessed by a @Trait[1-handed] @Trait[weapon] held in either hand. When doing so, these Attacks have -30% Power and Accuracy, consume @PP[-1], and give the user @Affliction[delay 20].</p>",
     "actions": [],
     "slug": "dual-wielder",
     "traits": [],
@@ -70,8 +70,97 @@
             "value": 1,
             "predicate": [],
             "priority": null,
+            "phase": "initial",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-option",
+            "value": "dual-wielding:active",
+            "phase": "initial",
+            "predicate": [
+              "dual-wielding:active"
+            ],
+            "domain": "all",
+            "state": true,
+            "toggleable": true,
+            "count": false,
+            "label": "Dual Wielder - Dual Attack",
+            "alwaysActive": false,
+            "key": "",
+            "method": 2,
             "ignored": false,
-            "method": 2
+            "suboptions": []
+          },
+          {
+            "type": "percentile-modifier",
+            "value": -30,
+            "phase": "initial",
+            "predicate": [
+              "dual-wielding:active"
+            ],
+            "label": "Dual Wielder (Power)",
+            "key": "attack-power",
+            "method": 2,
+            "ignored": false,
+            "hideIfDisabled": false
+          },
+          {
+            "type": "percentile-modifier",
+            "value": -30,
+            "phase": "initial",
+            "predicate": [
+              "dual-wielding:active"
+            ],
+            "label": "Dual Wielder (Accuracy)",
+            "key": "attack-accuracy",
+            "method": 2,
+            "ignored": false,
+            "hideIfDisabled": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.LHUTMAC0nCJWDRFt",
+            "phase": "initial",
+            "predicate": [
+              "dual-wielding:active"
+            ],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "self",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.changes.0.isFlat",
+                "value": "true"
+              }
+            ],
+            "dontMerge": false,
+            "key": "attack",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.delaycondition00",
+            "phase": "initial",
+            "predicate": [
+              "dual-wielding:active"
+            ],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.amount",
+                "value": -20
+              }
+            ],
+            "dontMerge": true,
+            "key": "attack",
+            "method": 2,
+            "ignored": false
           }
         ],
         "slug": null,
@@ -85,9 +174,11 @@
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
-      "description": "<p>Gain a second Held Item slot.</p>",
+      "description": "",
       "origin": null,
       "tint": "#ffffff",
       "transfer": true,
@@ -97,14 +188,17 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
-        "systemVersion": "1.4.1.beta",
+        "systemVersion": "1.7.6.beta",
         "createdTime": 1737566059443,
-        "modifiedTime": 1754299623416,
-        "lastModifiedBy": "tXAZ3QUgjuwX4gdV",
+        "modifiedTime": 1796168720038,
+        "lastModifiedBy": "dgye2I5sN06rQmNS",
         "exportSource": null
-      }
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
     }
   ],
   "folder": "oMMIXyKwOCIxMHrK"
