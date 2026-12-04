@@ -68,8 +68,9 @@ export default class BasicChangeSystem extends ChangeModel {
   }
 
   #pathIsValid(path: string): boolean {
-    if (!this.effect.targetsActor()) return false;
-    const actor = this.effect.target;
+    const effect = this.effect;
+    if (!effect || typeof effect.targetsActor !== "function" || !effect.targetsActor()) return false;
+    const actor = effect.target;
     return (
       path.length > 0 &&
       !/\bnull\b/.test(path) &&
