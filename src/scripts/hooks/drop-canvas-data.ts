@@ -3,11 +3,101 @@ import { ItemPTR2e } from "@item";
 import { BlueprintSystemModel } from "@item/data/index.ts";
 import { BlueprintSheetPTR2e } from "@item/sheets/index.ts";
 
+type Point = { x: number; y: number };
+
+interface SceneWithRegionCreation {
+  createEmbeddedDocuments(
+    embeddedName: "Region",
+    data: Record<string, unknown>[],
+  ): Promise<{ name: string }[]>;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function getRegionAnchor(shapes: Record<string, unknown>[]): Point | null {
+  for (const shape of shapes) {
+    if (typeof shape.x === "number" && typeof shape.y === "number") {
+      return { x: shape.x, y: shape.y };
+    }
+
+    if (isRecord(shape.origin) && typeof shape.origin.x === "number" && typeof shape.origin.y === "number") {
+      return { x: shape.origin.x, y: shape.origin.y };
+    }
+
+    if (Array.isArray(shape.points) && typeof shape.points[0] === "number" && typeof shape.points[1] === "number") {
+      return { x: shape.points[0], y: shape.points[1] };
+    }
+  }
+
+  return null;
+}
+
+function translateRegionShapes(shapes: Record<string, unknown>[], x: number, y: number, anchor: Point): void {
+  const offsetX = x - anchor.x;
+  const offsetY = y - anchor.y;
+
+  for (const shape of shapes) {
+    if (typeof shape.x === "number") shape.x += offsetX;
+    if (typeof shape.y === "number") shape.y += offsetY;
+
+    if (isRecord(shape.origin)) {
+      if (typeof shape.origin.x === "number") shape.origin.x += offsetX;
+      if (typeof shape.origin.y === "number") shape.origin.y += offsetY;
+    }
+
+    if (Array.isArray(shape.points)) {
+      shape.points = shape.points.map((coordinate, index) =>
+        typeof coordinate === "number" ? coordinate + (index % 2 === 0 ? offsetX : offsetY) : coordinate,
+      );
+    }
+  }
+}
+
 export const DropCanvasData = {
   listen() {
     Hooks.on("dropCanvasData", async (canvas, drop) => {
       if (drop.type === "Item") {
-        const item = await fu.fromUuid<ItemPTR2e>(drop.uuid);
+        const item = await ItemPTR2e.fromDropData(drop);
+        if (item?.type === "region") {
+          if (!canvas.scene) {
+            ui.notifications.warn("There is no active scene to create this region in.");
+            return;
+          }
+
+          if (!isRecord(item.system) || !isRecord(item.system.region)) {
+            ui.notifications.error(`Region item "${item.name}" does not contain valid region data.`);
+            return;
+          }
+
+          const regionSource = fu.duplicate(item.system.region);
+          const sourceShapes = regionSource.shapes;
+          if (!Array.isArray(sourceShapes) || !sourceShapes.every(isRecord) || !sourceShapes.length) {
+            ui.notifications.warn(`Region item "${item.name}" does not contain any shapes.`);
+            return;
+          }
+
+          const anchor = getRegionAnchor(sourceShapes);
+          if (anchor) translateRegionShapes(sourceShapes, drop.x, drop.y, anchor);
+          else ui.notifications.warn("This region has no movable shape anchor; it will be created at its saved coordinates.");
+
+          delete regionSource._id;
+          delete regionSource._stats;
+          const scene = canvas.scene as unknown as SceneWithRegionCreation;
+          let region: { name: string };
+          try {
+            [region] = await scene.createEmbeddedDocuments("Region", [regionSource]);
+          } catch (error) {
+            console.error(`PTR2e | Failed to create scene region from "${item.name}".`, error);
+            ui.notifications.error(`Failed to create scene region "${item.name}". Check the console for details.`);
+            return;
+          }
+
+          ui.notifications.info(`Created scene region "${region.name}".`);
+          return;
+        }
+
         if (["species", "ptr2e-digimon-expansion.digimonSpecies"].includes(item?.type ?? "")) {
           const folder = await (async () => {
             const folder = game.actors.folders.getName(game.scenes.current!.name);

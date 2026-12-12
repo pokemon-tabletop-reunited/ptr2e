@@ -289,7 +289,11 @@ class ItemPTR2e<
 
     const outputItemSources = await processSources(sources as ItemSourcePTR2e[]);
 
-    return super.createDocuments<TDocument>(sources.concat(outputItemSources) as PreCreate<TDocument["_source"]>[], context);
+    // outputItemSources already contains the originals and any granted items.
+    return super.createDocuments<ItemPTR2e>(
+      outputItemSources as PreCreate<ItemPTR2e["_source"]>[],
+      context as DocumentModificationContext<ActorPTR2e | null>,
+    );
   }
 
   static override async createDialog<TDocument extends foundry.abstract.Document>(this: ConstructorOf<TDocument>, data?: Record<string, unknown>, context?: { parent?: TDocument["parent"]; pack?: Collection<TDocument> | null; types?: string[] } & Partial<FormApplicationOptions>): Promise<TDocument | null>;

@@ -141,7 +141,8 @@ export const PTRCONFIG = {
       perk: data.PerkSystemModel,
       species: data.SpeciesSystemModel,
       weapon: data.WeaponSystemModel,
-      summon: data.SummonSystemModel
+      summon: data.SummonSystemModel,
+      region: data.RegionSystemModel,
     },
     sheetClasses: {
       ability: [sheets.AbilitySheetPTR2e],
@@ -156,6 +157,7 @@ export const PTRCONFIG = {
       species: [sheets.SpeciesSheetPTR2e],
       weapon: [sheets.WeaponSheetPTR2e],
       summon: [sheets.SummonSheetPTR2e],
+      region: [sheets.RegionSheetPTR2e],
       "ptu-item": [sheets.PTUSheet],
     },
   },
