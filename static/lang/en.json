@@ -28,6 +28,29 @@
   "DOCUMENT.ImportDataErrorParse": "An error occurred while parsing the imported data. Please ensure it is valid JSON.",
   "PTR2E": {
     "BrowserSettingsSaved": "Settings have been saved",
+    "RegionBehavior": {
+      "ApplyActiveEffect": {
+        "affects": {
+          "label": "Affects",
+          "hint": "Choose whether this behavior affects Allies, Enemies, or All Actors in the Region."
+        },
+        "predicate": {
+          "label": "Additional Predicates",
+          "hint": "Enter a JSON array of predicate statements. The effect is applied only when all statements match after the Alliance filter; an empty array matches all."
+        },
+        "endCondition": {
+          "label": "Effect End Condition",
+          "hint": "Choose whether the effect lasts for its own duration or is removed when the Token exits the Region."
+        },
+        "choices": {
+          "ally": "Ally",
+          "enemy": "Enemy",
+          "all": "All",
+          "duration": "Use the effect's duration",
+          "regionExit": "When the Token exits the Region"
+        }
+      }
+    },
     "Keybindings": {
       "PerkEditModeDelete": {
         "Name": "Perk Web (Edit Mode) Delete",

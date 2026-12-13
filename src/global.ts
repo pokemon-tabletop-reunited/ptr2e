@@ -127,6 +127,9 @@ declare global {
       documentClass: typeof ChangeModel;
       dataModels: Record<string, Partial<foundry.abstract.TypeDataModel>>;
     };
+    RegionBehavior: {
+      dataModels: Record<string, object>;
+    };
   }
 
   const CONFIG: ConfigPTR2e;
