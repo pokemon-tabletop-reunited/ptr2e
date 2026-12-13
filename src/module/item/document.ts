@@ -153,8 +153,15 @@ class ItemPTR2e<
   }
 
   async toChat() {
+    const regionUuid =
+      this.type === "move" && "regionUuid" in this.system && typeof this.system.regionUuid === "string"
+        ? this.system.regionUuid
+        : null;
+    const regionButton = regionUuid
+      ? `<button type="button" data-action="deploy-scene-region" data-region-uuid="${Handlebars.escapeExpression(regionUuid)}"${this.actor?.uuid ? ` data-deployer-actor-uuid="${Handlebars.escapeExpression(this.actor.uuid)}"` : ""}>Deploy Scene Region</button>`
+      : "";
     return ChatMessage.create({
-      content: `<span>@Embed[${this.uuid} caption=false classes=no-tooltip]</span>`,
+      content: `<span>@Embed[${this.uuid} caption=false classes=no-tooltip]</span>${regionButton}`,
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
     });
   }

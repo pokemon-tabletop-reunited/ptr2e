@@ -408,6 +408,12 @@ abstract class AttackMessageSystem extends foundry.abstract.TypeDataModel {
         attack: this.attack,
         hasDamage: summonAttack?.damageType === "flat" ? true : this.results.some((result) => !!result.damage),
         hasEffect: this.results.some((result) => result.effectRolls?.origin.length || result.effectRolls?.target.length || result.effectRolls?.defensive.length),
+        deployerActorUuid: this.origin.uuid,
+        regionUuid: (() => {
+          const item = this.attack?.item;
+          if (item?.type !== "move" || !("regionUuid" in item.system)) return null;
+          return typeof item.system.regionUuid === "string" ? item.system.regionUuid : null;
+        })(),
         crash: this.attack.traits?.some(t => t.slug.startsWith("crash-")),
         results: new Map<ActorUUID, AttackMessageRenderContextData>(
           // @ts-expect-error - This is a valid operation
@@ -1088,6 +1094,8 @@ interface AttackMessageRenderContext {
   origin: ActorPTR2e;
   originItem?: ItemPTR2e<ItemSystemsWithActions>;
   attack: AttackPTR2e;
+  deployerActorUuid: string;
+  regionUuid: string | null;
   hasDamage: boolean;
   hasEffect: boolean;
   results: Map<ActorUUID, AttackMessageRenderContextData>;

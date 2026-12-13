@@ -1,5 +1,5 @@
-import { MovePTR2e } from "@item";
-import { Tab } from "./document.ts";
+import { ItemPTR2e, ItemSystemPTR, MovePTR2e } from "@item";
+import { Tab, DocumentSheetConfiguration } from "./document.ts";
 import { default as ItemSheetPTR2e } from "./base.ts";
 
 export default class MoveSheet extends ItemSheetPTR2e<MovePTR2e["system"]> {
@@ -97,6 +97,8 @@ export default class MoveSheet extends ItemSheetPTR2e<MovePTR2e["system"]> {
 
   override async _prepareContext() {
     const attack = this.document.system.attack;
+    const regionUuid = this.document.system.regionUuid;
+    const regionItem = regionUuid ? await fu.fromUuid<ItemPTR2e>(regionUuid) : null;
 
     return {
       ...(await super._prepareContext()),
@@ -106,7 +108,54 @@ export default class MoveSheet extends ItemSheetPTR2e<MovePTR2e["system"]> {
         fields: attack?.schema.fields,
         enrichedDescription: await foundry.applications.ux.TextEditor.enrichHTML(attack?.description ?? null),
       },
+      regionItemName: regionItem?.type === "region" ? regionItem.name : null,
     };
+  }
+
+  override _attachPartListeners(
+    partId: string,
+    htmlElement: HTMLElement,
+    options: DocumentSheetConfiguration<MovePTR2e>,
+  ): void {
+    super._attachPartListeners(partId, htmlElement, options);
+    if (partId !== "details") return;
+
+    htmlElement.querySelector<HTMLButtonElement>("[data-action='select-region-item']")?.addEventListener("click", async () => {
+      await this._selectRegionItem();
+    });
+    htmlElement.querySelector<HTMLButtonElement>("[data-action='clear-region-item']")?.addEventListener("click", async () => {
+      await this.document.update({ "system.regionUuid": null });
+    });
+  }
+
+  private async _selectRegionItem(): Promise<void> {
+    if (!this.document.isOwner) return;
+
+    const pack = game.packs.get("ptr2e.core-scene-regions");
+    const regions = (await pack?.getDocuments() ?? []).filter(
+      (item): item is ItemPTR2e<ItemSystemPTR, null> => item instanceof ItemPTR2e && item.type === "region",
+    );
+    if (!regions.length) {
+      ui.notifications.warn("No Region items are available in the Scene Regions compendium.");
+      return;
+    }
+
+    const currentUuid = this.document.system.regionUuid;
+    const options = regions.map((region) =>
+      `<option value="${Handlebars.escapeExpression(region.uuid)}"${region.uuid === currentUuid ? " selected" : ""}>${Handlebars.escapeExpression(region.name)}</option>`,
+    ).join("");
+    const selectedUuid = await foundry.applications.api.DialogV2.prompt<string>({
+      window: { title: "Select Scene Region" },
+      content: `<div class="form-group"><label for="move-region-source">Scene Region</label><select id="move-region-source" name="move-region-source">${options}</select></div>`,
+      ok: {
+        action: "store",
+        label: "Use Region",
+        callback: (_event, _button, dialog) =>
+          dialog?.element?.querySelector<HTMLSelectElement>("select[name='move-region-source']")?.value ?? "",
+      },
+    });
+    if (!selectedUuid) return;
+    await this.document.update({ "system.regionUuid": selectedUuid });
   }
 
   // static async _submitAttack(
