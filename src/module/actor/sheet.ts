@@ -53,8 +53,8 @@ interface InventoryEntry {
   children: InventoryEntry[];
 }
 
-function isInventoryItem(item: ItemPTR2e): item is InventoryItem {
-  return ["weapon", "equipment", "consumable", "gear", "container"].includes(item.type);
+function isInventoryItem(item: { type: string }): item is InventoryItem {
+  return item instanceof ItemPTR2e && ["weapon", "equipment", "consumable", "gear", "container"].includes(item.type);
 }
 
 function hasHealingTrait(item: InventoryItem): boolean {
@@ -690,7 +690,7 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
         ): InventoryEntry => {
           const children = childrenByContainerId.get(item.id) ?? [];
           const isContainer = item.type === "container";
-          const collapsed = isContainer && (item.system as ContainerSystem).collapsed;
+          const collapsed = isContainer && Boolean((item.system as ContainerSystem).collapsed);
           return {
             item,
             depth,
@@ -1264,7 +1264,7 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
     event.dataTransfer!.setData("text/plain", JSON.stringify(dragData));
   }
 
-  override async _onDrop(event: DragEvent) {
+  override async _onDrop(event: DragEvent, _upstreamData?: { type: string }) {
     const data: {
       type: string;
       action?: {
@@ -1379,11 +1379,11 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
           "system.container": container.uuid,
           "system.equipped.carryType": "stowed",
         });
-        return source;
+        return;
       }
 
       const itemData = source.toObject() as InventoryItem["_source"];
-      itemData.system.container = container.uuid;
+      itemData.system._source.container = container.uuid;
       itemData.system.equipped.carryType = "stowed";
       return await this.actor.createEmbeddedDocuments("Item", [itemData]);
     } catch (error) {
