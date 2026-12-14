@@ -13,7 +13,7 @@ export const ChatContext: PTRHook = {
           event.preventDefault();
           const regionUuid = button.dataset.regionUuid;
           if (!regionUuid) {
-            ui.notifications.error("This Move has no linked Scene Region.");
+            ui.notifications.error("This item has no linked Scene Region.");
             return;
           }
           await beginRegionPlacement(regionUuid, button.dataset.deployerActorUuid);

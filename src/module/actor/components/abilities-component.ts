@@ -18,6 +18,21 @@ class AbilitiesComponent extends ActorComponent {
     }
 
     static attachListeners(htmlElement: HTMLElement, actor: ActorPTR2e) {
+        for (const element of htmlQueryAll(htmlElement, ".abilities-display .item-controls .item-region-toggle")) {
+            element.addEventListener("click", async (event) => {
+                event.preventDefault();
+                const itemId = (event.currentTarget as HTMLElement).closest(".item")?.getAttribute("data-item-id");
+                const ability = itemId ? actor.items.get(itemId) as AbilityPTR2e | undefined : undefined;
+                if (!ability?.system.regionUuid || ability.system.regionMode !== "projection") return;
+                try {
+                    await ability.update({ "system.regionEnabled": !ability.system.regionEnabled });
+                } catch (error) {
+                    console.error(`PTR2e | Failed to toggle the Scene Region for "${ability.name}".`, error);
+                    ui.notifications.error(`Failed to toggle the Scene Region for "${ability.name}". Check the console for details.`);
+                }
+            });
+        }
+
         for (const element of htmlQueryAll(htmlElement, ".abilities-display .item-controls .item-to-chat")) {
             element.addEventListener("click", async (event) => {
                 const itemId = (

@@ -152,11 +152,30 @@ class ItemPTR2e<
     return 'actions' in this.system && (this.system.actions as Collection<ActionPTR2e>).size > 0;
   }
 
-  async toChat() {
-    const regionUuid =
-      this.type === "move" && "regionUuid" in this.system && typeof this.system.regionUuid === "string"
-        ? this.system.regionUuid
+  async toChat(actionSlug?: string) {
+    const deployAction =
+      actionSlug && this.hasActions()
+        ? this.system.actions.get(actionSlug)
         : null;
+    const regionUuid = (() => {
+      if (this.type === "move" && "regionUuid" in this.system && typeof this.system.regionUuid === "string") {
+        return this.system.regionUuid;
+      }
+      if (
+        (this.type === "perk" || this.type === "ability") &&
+        actionSlug &&
+        "regionMode" in this.system &&
+        this.system.regionMode === "deploy" &&
+        this.system.regionActionSlug === actionSlug &&
+        deployAction &&
+        deployAction.type !== "passive" &&
+        "regionUuid" in this.system &&
+        typeof this.system.regionUuid === "string"
+      ) {
+        return this.system.regionUuid;
+      }
+      return null;
+    })();
     const regionButton = regionUuid
       ? `<button type="button" data-action="deploy-scene-region" data-region-uuid="${Handlebars.escapeExpression(regionUuid)}"${this.actor?.uuid ? ` data-deployer-actor-uuid="${Handlebars.escapeExpression(this.actor.uuid)}"` : ""}>Deploy Scene Region</button>`
       : "";
