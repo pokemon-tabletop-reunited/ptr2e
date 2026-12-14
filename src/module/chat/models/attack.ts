@@ -411,8 +411,18 @@ abstract class AttackMessageSystem extends foundry.abstract.TypeDataModel {
         deployerActorUuid: this.origin.uuid,
         regionUuid: (() => {
           const item = this.attack?.item;
-          if (item?.type !== "move" || !("regionUuid" in item.system)) return null;
-          return typeof item.system.regionUuid === "string" ? item.system.regionUuid : null;
+          if (item?.type === "move" && "regionUuid" in item.system) {
+            return typeof item.system.regionUuid === "string" ? item.system.regionUuid : null;
+          }
+          if (
+            (item?.type === "perk" || item?.type === "ability") &&
+            "regionMode" in item.system &&
+            item.system.regionMode === "deploy" &&
+            item.system.regionActionSlug === this.attack?.slug
+          ) {
+            return typeof item.system.regionUuid === "string" ? item.system.regionUuid : null;
+          }
+          return null;
         })(),
         crash: this.attack.traits?.some(t => t.slug.startsWith("crash-")),
         results: new Map<ActorUUID, AttackMessageRenderContextData>(

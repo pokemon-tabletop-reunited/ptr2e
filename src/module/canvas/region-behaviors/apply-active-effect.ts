@@ -26,6 +26,15 @@ interface RegionTokenEvent {
   };
 }
 
+interface ProjectedRegionDocument {
+  uuid: string;
+  tokens: Iterable<{ actor: unknown }>;
+}
+
+interface SceneWithProjectedRegions {
+  regions?: { contents: ProjectedRegionDocument[] };
+}
+
 interface ApplyActiveEffectRegionBehaviorSchema extends foundry.data.fields.DataSchema {
   effects: foundry.data.fields.SetField<
     foundry.data.fields.DocumentUUIDField<string, true, false, true>,
@@ -127,6 +136,7 @@ export class PTR2eApplyActiveEffectRegionBehaviorType extends RegionBehaviorType
       ) {
         return;
       }
+      if (this.#actorRemainsInSiblingProjection(actor)) return;
 
       const effectIds = this.#getAppliedEffects(actor).map((effect) => effect.id);
       if (!effectIds.length) return;
@@ -157,11 +167,11 @@ export class PTR2eApplyActiveEffectRegionBehaviorType extends RegionBehaviorType
     if (this.affects !== "all") {
       if (!origin) {
         ui.notifications.warn(
-          "Ally/Enemy Region effects require deploying the Region from a Move's chat or attack card.",
+          "Ally/Enemy Region effects require a Region deployed by an Actor.",
         );
         return;
       }
-      if (this.affects === "ally" && !actor.isAllyOf(origin)) return;
+      if (this.affects === "ally" && actor !== origin && !actor.isAllyOf(origin)) return;
       if (this.affects === "enemy" && !actor.isEnemyOf(origin)) return;
     }
 
@@ -171,8 +181,8 @@ export class PTR2eApplyActiveEffectRegionBehaviorType extends RegionBehaviorType
     ]);
     if (!this.predicate.test(rollOptions)) return;
 
-    const behaviorUuid = this.behavior?.uuid;
-    if (!behaviorUuid) return;
+    const effectOrigin = this.#getEffectOrigin();
+    if (!effectOrigin) return;
 
     const toCreate: ActiveEffectPTR2e["_source"][] = [];
     for (const effectUuid of this.effects) {
@@ -185,7 +195,11 @@ export class PTR2eApplyActiveEffectRegionBehaviorType extends RegionBehaviorType
 
       const source = effect.toObject();
       source._id = fu.randomID();
-      source.origin = behaviorUuid;
+      source.origin = effectOrigin;
+      const holderUuid = this.#getProjectionHolderUuid();
+      if (holderUuid) {
+        fu.setProperty(source, "flags.ptr2e.itemRegionProjection.holderUuid", holderUuid);
+      }
       Object.assign(source._stats, {
         duplicateSource: effect.compendium ? null : effect.uuid,
         compendiumSource: effect.compendium ? effect.uuid : null,
@@ -207,9 +221,44 @@ export class PTR2eApplyActiveEffectRegionBehaviorType extends RegionBehaviorType
   }
 
   #getAppliedEffects(actor: ActorPTR2e): ActiveEffect<ActorPTR2e>[] {
-    const behaviorUuid = this.behavior?.uuid;
-    if (!behaviorUuid) return [];
-    return actor.effects.contents.filter((effect) => effect.origin === behaviorUuid) as ActiveEffect<ActorPTR2e>[];
+    const origin = this.#getEffectOrigin();
+    if (!origin) return [];
+    const holderUuid = this.#getProjectionHolderUuid();
+    return actor.effects.contents.filter((effect) =>
+      effect.origin === origin &&
+      (!holderUuid || this.#getProjectionHolderUuid(effect) === holderUuid),
+    ) as ActiveEffect<ActorPTR2e>[];
+  }
+
+  #getEffectOrigin(): ActiveEffectPTR2e["_source"]["origin"] {
+    const holderUuid = this.#getProjectionHolderUuid();
+    const actorUuid = fu.getProperty(this.region, "flags.ptr2e.regionDeployment.deployerActorUuid");
+    if (holderUuid && typeof actorUuid === "string" && actorUuid.startsWith("Actor.")) {
+      return actorUuid as `Actor.${string}`;
+    }
+    return this.behavior?.uuid ?? null;
+  }
+
+  #getProjectionHolderUuid(document: unknown = this.region): string | null {
+    if (!isRecord(document)) return null;
+    const holderUuid = fu.getProperty(document, "flags.ptr2e.itemRegionProjection.holderUuid");
+    if (typeof holderUuid === "string") return holderUuid;
+    const legacyAbilityUuid = fu.getProperty(document, "flags.ptr2e.abilityRegionProjection.abilityUuid");
+    return typeof legacyAbilityUuid === "string" ? legacyAbilityUuid : null;
+  }
+
+  #actorRemainsInSiblingProjection(actor: ActorPTR2e): boolean {
+    const holderUuid = this.#getProjectionHolderUuid();
+    if (!holderUuid) return false;
+
+    const scenes = game.scenes.contents as unknown as SceneWithProjectedRegions[];
+    return scenes.some((scene) =>
+      (scene.regions?.contents ?? []).some((region) =>
+        region.uuid !== this.region?.uuid &&
+        this.#getProjectionHolderUuid(region) === holderUuid &&
+        [...region.tokens].some((token) => token.actor === actor),
+      ),
+    );
   }
 
   #isSourceEffect(effect: ActiveEffect<ActorPTR2e>, sourceUuid: string): boolean {

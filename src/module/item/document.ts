@@ -152,11 +152,30 @@ class ItemPTR2e<
     return 'actions' in this.system && (this.system.actions as Collection<ActionPTR2e>).size > 0;
   }
 
-  async toChat() {
-    const regionUuid =
-      this.type === "move" && "regionUuid" in this.system && typeof this.system.regionUuid === "string"
-        ? this.system.regionUuid
+  async toChat(actionSlug?: string) {
+    const deployAction =
+      actionSlug && this.hasActions()
+        ? this.system.actions.get(actionSlug)
         : null;
+    const regionUuid = (() => {
+      if (this.type === "move" && "regionUuid" in this.system && typeof this.system.regionUuid === "string") {
+        return this.system.regionUuid;
+      }
+      if (
+        (this.type === "perk" || this.type === "ability") &&
+        actionSlug &&
+        "regionMode" in this.system &&
+        this.system.regionMode === "deploy" &&
+        this.system.regionActionSlug === actionSlug &&
+        deployAction &&
+        deployAction.type !== "passive" &&
+        "regionUuid" in this.system &&
+        typeof this.system.regionUuid === "string"
+      ) {
+        return this.system.regionUuid;
+      }
+      return null;
+    })();
     const regionButton = regionUuid
       ? `<button type="button" data-action="deploy-scene-region" data-region-uuid="${Handlebars.escapeExpression(regionUuid)}"${this.actor?.uuid ? ` data-deployer-actor-uuid="${Handlebars.escapeExpression(this.actor.uuid)}"` : ""}>Deploy Scene Region</button>`
       : "";
@@ -359,8 +378,6 @@ class ItemPTR2e<
       const items = ids.flatMap(id => actor.items.get(id) ?? []) as ItemPTR2e<ItemSystemPTR, ActorPTR2e>[];
       const effects = context.pendingEffects ? [...context.pendingEffects] : [] as ActiveEffectPTR2e<ActorPTR2e | ItemPTR2e<ItemSystemPTR, ActorPTR2e>>[];
 
-      // TODO: Logic for container deletion
-
       // Run Change Model pre-delete callbacks
       for (const item of [...items]) {
         if (item.effects.size) {
@@ -385,6 +402,29 @@ class ItemPTR2e<
         }
       }
       ids = Array.from(new Set(items.map(i => i.id))).filter(id => actor.items.has(id));
+
+      const containersToDelete = new Set(
+        items.filter((item) => item.type === "container").map((item) => item.id)
+      );
+      if (containersToDelete.size) {
+        const updates: EmbeddedDocumentUpdateData[] = [];
+        for (const item of actor.items) {
+          if (ids.includes(item.id) || !("container" in item.system)) continue;
+          const container = item.system.container;
+          if (!(container instanceof ItemPTR2e) || !containersToDelete.has(container.id)) continue;
+          updates.push({ _id: item.id, "system.container": null });
+        }
+
+        if (updates.length) {
+          try {
+            await actor.updateEmbeddedDocuments("Item", updates);
+          } catch (error) {
+            console.error("PTR2e | Failed to release items from a deleted container.", error);
+            ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ContainerDeleteFailed"));
+            throw error;
+          }
+        }
+      }
     }
     return super.deleteDocuments(ids, context);
   }
