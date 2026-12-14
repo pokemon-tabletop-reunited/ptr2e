@@ -378,8 +378,6 @@ class ItemPTR2e<
       const items = ids.flatMap(id => actor.items.get(id) ?? []) as ItemPTR2e<ItemSystemPTR, ActorPTR2e>[];
       const effects = context.pendingEffects ? [...context.pendingEffects] : [] as ActiveEffectPTR2e<ActorPTR2e | ItemPTR2e<ItemSystemPTR, ActorPTR2e>>[];
 
-      // TODO: Logic for container deletion
-
       // Run Change Model pre-delete callbacks
       for (const item of [...items]) {
         if (item.effects.size) {
@@ -404,6 +402,29 @@ class ItemPTR2e<
         }
       }
       ids = Array.from(new Set(items.map(i => i.id))).filter(id => actor.items.has(id));
+
+      const containersToDelete = new Set(
+        items.filter((item) => item.type === "container").map((item) => item.id)
+      );
+      if (containersToDelete.size) {
+        const updates: EmbeddedDocumentUpdateData[] = [];
+        for (const item of actor.items) {
+          if (ids.includes(item.id) || !("container" in item.system)) continue;
+          const container = item.system.container;
+          if (!(container instanceof ItemPTR2e) || !containersToDelete.has(container.id)) continue;
+          updates.push({ _id: item.id, "system.container": null });
+        }
+
+        if (updates.length) {
+          try {
+            await actor.updateEmbeddedDocuments("Item", updates);
+          } catch (error) {
+            console.error("PTR2e | Failed to release items from a deleted container.", error);
+            ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ContainerDeleteFailed"));
+            throw error;
+          }
+        }
+      }
     }
     return super.deleteDocuments(ids, context);
   }
