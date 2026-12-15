@@ -13,6 +13,17 @@
       localize=true}} --}}
     </fieldset>
     <fieldset>
+      <legend>Scene Region</legend>
+      {{#if regionItemName}}
+        <p>Linked Region: {{regionItemName}}</p>
+        <button type="button" data-action="select-region-item">Change Region</button>
+        <button type="button" data-action="clear-region-item">Clear Region</button>
+      {{else}}
+        <p>No Scene Region linked.</p>
+        <button type="button" data-action="select-region-item">Select Region</button>
+      {{/if}}
+    </fieldset>
+    <fieldset>
       <legend>
         Publication Details
       </legend>

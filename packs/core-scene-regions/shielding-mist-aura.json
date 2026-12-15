@@ -1,0 +1,73 @@
+{
+  "_id": "SHiELDMistAura01",
+  "name": "Shielding Mist Aura",
+  "type": "region",
+  "img": "systems/ptr2e/img/svg/water_icon.svg",
+  "system": {
+    "slug": "shielding-mist-aura",
+    "description": "<p>A five-meter aura that protects the source and allied Water-type creatures.</p>",
+    "traits": [],
+    "publication": {
+      "source": "PTR 2e Core",
+      "authors": [
+        "PTR 2e Team"
+      ],
+      "notes": ""
+    },
+    "region": {
+      "name": "Shielding Mist Aura",
+      "color": "#63B8D9",
+      "visibility": 3,
+      "locked": true,
+      "shapes": [
+        {
+          "type": "circle",
+          "x": 0,
+          "y": 0,
+          "radius": 5,
+          "gridBased": true
+        }
+      ],
+      "behaviors": [
+        {
+          "_id": "ShldMistBehav001",
+          "name": "Protect Water-type Allies",
+          "type": "applyActiveEffect",
+          "system": {
+            "effects": [
+              "Compendium.ptr2e.core-effects-new.ActiveEffect.PEmVETxzd9AGjGhS"
+            ],
+            "affects": "ally",
+            "predicate": [
+              "target:trait:water"
+            ],
+            "endCondition": "regionExit"
+          },
+          "disabled": false
+        }
+      ],
+      "flags": {
+        "ptr2e": {
+          "abilityRegionProjection": {
+            "radius": 5
+          }
+        }
+      }
+    },
+    "_migration": {
+      "version": null,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "ptr2e",
+    "systemVersion": "1.7.8"
+  }
+}

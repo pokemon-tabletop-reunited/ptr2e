@@ -197,4 +197,11 @@
         </button>
       </div>
     {{/if}}
+    {{#if regionUuid}}
+      <div class="target target-footer">
+        <button type="button" data-action="deploy-scene-region" data-region-uuid="{{regionUuid}}" data-deployer-actor-uuid="{{deployerActorUuid}}">
+          Deploy Scene Region
+        </button>
+      </div>
+    {{/if}}
 </footer>

@@ -36,6 +36,12 @@ export default abstract class MoveSystem extends HasEmbed(
           "S",
         ].reduce((acc, grade) => ({ ...acc, [grade]: grade }), {}),
       }),
+      regionUuid: new fields.DocumentUUIDField({
+        required: false,
+        nullable: true,
+        initial: null,
+        type: "Item",
+      }),
     };
   }
 
@@ -233,8 +239,11 @@ export default interface MoveSystem extends ModelPropsFromSchema<MoveSystemSchem
 
 interface MoveSystemSchema extends foundry.data.fields.DataSchema, HasBaseSchema {
   grade: foundry.data.fields.StringField<string, string, true, false, true>;
+  regionUuid: foundry.data.fields.DocumentUUIDField<string, false, true, true>;
 }
 
 export type MoveSource = BaseItemSourcePTR2e<"move", MoveSystemSource>;
 
-interface MoveSystemSource extends Required<ItemSystemSource> { }
+interface MoveSystemSource extends Required<ItemSystemSource> {
+  regionUuid?: string | null;
+}

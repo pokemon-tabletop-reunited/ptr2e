@@ -10,6 +10,7 @@ import { storeInitialWorldVersions } from "@scripts/store-versions.ts";
 import { MigrationList, MigrationRunner } from "@module/migration/index.ts";
 import { MigrationSummary } from "@module/apps/migration-summary.ts";
 import { TokenDocumentPTR2e } from "@module/canvas/token/document.ts";
+import PTR2eApplyActiveEffectRegionBehaviorType from "@module/canvas/region-behaviors/apply-active-effect.ts";
 import { WelcomeTour } from "@module/tours/welcome.ts";
 import { ActorSheetTour } from "@module/tours/actor-sheet.ts";
 import { PerkWebTour } from "@module/tours/perk-web.ts";
@@ -43,6 +44,7 @@ export const Init: PTRHook = {
       // @ts-expect-error - Certain config options are added in the Ready Hook.
       CONFIG.PTR = PTRCONFIG;
       Object.freeze(CONFIG.PTR);
+      CONFIG.RegionBehavior.dataModels.applyActiveEffect = PTR2eApplyActiveEffectRegionBehaviorType;
 
       // if (game.release.generation === 12) {
       CONFIG.Token.prototypeSheetClass = PTRCONFIG.Token.prototypeSheetClass;

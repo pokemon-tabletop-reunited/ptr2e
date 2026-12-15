@@ -21,17 +21,21 @@
           "distance": 5,
           "unit": "m"
         },
-        "description": "<p>Effect: The user and all Water-Type creatures within Range take 20% less damage from all sources.</p>",
-        "img": "icons/svg/explosion.svg"
+        "description": "<p>Effect: The user and allied @Trait[water]-Type creatures within Range take 20% less damage from all sources. This applies multiplicatively with other sources of damage reduction, and also applies to flat damage sources like DoT effects.</p>",
+        "img": "systems/ptr2e/img/svg/water_icon.svg"
       }
     ],
-    "description": "<p>Effect: The user and all Water-Type creatures within Range take 20% less damage from all sources.</p>",
+    "description": "<p>Effect: The user and allied @Trait[water]-Type creatures within Range take 20% less damage from all sources. This applies multiplicatively with other sources of damage reduction, and also applies to flat damage sources like DoT effects.</p>",
     "traits": [
       "domain",
       "aura",
       "water"
     ],
     "slug": "shielding-mist",
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.SHiELDMistAura01",
+    "regionEnabled": true,
+    "regionMode": "projection",
+    "regionActionSlug": null,
     "_migration": {
       "version": null,
       "previous": null
@@ -40,7 +44,8 @@
       "source": "PTR 2e Core",
       "authors": [
         "PTR 2e Team"
-      ]
+      ],
+      "notes": ""
     }
   },
   "_id": "q4YyKtvwgf1LFV4h",
