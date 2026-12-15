@@ -2520,9 +2520,6 @@ class ActorPTR2e<
         });
       }
     }
-
-
-
   }
 
   protected override _onDeleteDescendantDocuments(
