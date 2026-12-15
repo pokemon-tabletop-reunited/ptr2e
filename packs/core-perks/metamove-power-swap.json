@@ -7,7 +7,7 @@
   "system": {
     "actions": [],
     "slug": "metamove-power-swap",
-    "description": "<p>When using a damaging attack, the user may spend 2PP to change a move from Physical-Category to Special-Category or vice versa.</p>",
+    "description": "<p>When using a damaging attack, the user may spend @PP[-2] to change a move from Physical-Category to Special-Category or vice versa. This is managed by the Metamove: Power Swap Roll Option on the character's Effects Tab.</p>",
     "traits": [],
     "prerequisites": [],
     "cost": 1,
@@ -65,7 +65,7 @@
     {
       "name": "Metamove: Power Swap",
       "type": "passive",
-      "_id": "UIBjaEdBMoi3PW66",
+      "_id": "SNrwCizh73cVEG4d",
       "img": "icons/svg/aura.svg",
       "system": {
         "changes": [
@@ -76,7 +76,7 @@
             "predicate": [],
             "property": "category",
             "definition": [
-              "metamove:empower"
+              "metamove:power-swap"
             ],
             "key": "physical-attack",
             "method": 2,
@@ -89,7 +89,7 @@
             "predicate": [],
             "property": "category",
             "definition": [
-              "metamove:empower"
+              "metamove:power-swap"
             ],
             "key": "special-attack",
             "method": 2,
@@ -102,7 +102,7 @@
             "predicate": [],
             "property": "pp-cost",
             "definition": [
-              "metamove:empower"
+              "metamove:power-swap"
             ],
             "key": "attack",
             "method": 2,
@@ -110,14 +110,14 @@
           },
           {
             "type": "roll-option",
-            "value": "metamove:empower",
+            "value": "metamove:power-swap",
             "phase": "initial",
             "predicate": [],
             "domain": "all",
             "toggleable": true,
             "count": false,
             "state": true,
-            "label": "Metamove: Empower",
+            "label": "Metamove: Power Swap",
             "alwaysActive": false,
             "key": "",
             "method": 2,
@@ -151,12 +151,12 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "coreVersion": "14.362",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
         "systemVersion": "1.7.6.beta",
-        "createdTime": 1779461941327,
-        "modifiedTime": 1779462023610,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+        "createdTime": 1797350088004,
+        "modifiedTime": 1797350088004,
+        "lastModifiedBy": "dgye2I5sN06rQmNS",
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
