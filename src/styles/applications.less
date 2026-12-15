@@ -1431,6 +1431,51 @@
               }
             }
 
+            li.inventory-item {
+              display: block;
+              padding: 0;
+
+              .inventory-item-row {
+                align-items: center;
+                display: flex;
+                min-height: 2rem;
+                padding: 2px 0;
+                width: 100%;
+
+                .item-controls {
+                  flex-basis: 7rem;
+                }
+              }
+
+              &.container-drop-target {
+                outline: 1px dashed transparent;
+                outline-offset: -1px;
+
+                &:hover {
+                  outline-color: var(--user-color);
+                }
+              }
+
+              ul.contained-items {
+                border: 0;
+                border-left: 1px solid var(--border-theme-color);
+                border-radius: 0;
+                margin: 0 0 0 1.25rem;
+                padding: 0;
+                width: calc(100% - 1.25rem);
+
+                >li:last-child {
+                  border-radius: 0;
+                }
+              }
+
+              .container-empty {
+                color: var(--hint-text-color);
+                font-size: 0.75rem;
+                padding: 0.25rem 0.5rem 0.25rem 2rem;
+              }
+            }
+
             .item-name {
               &.rarity-uncommon {
                 color: #33a7ff;
@@ -7866,6 +7911,9 @@
   
           .modifier-panel {
             border: unset;
+            max-height: 60vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
   
             .modifier {
               border: 1px solid var(--border-theme-color);

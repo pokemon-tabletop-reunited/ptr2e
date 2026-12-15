@@ -14,16 +14,7 @@
           {
             "type": "basic",
             "key": "system.attributes.hp.base",
-            "value": "max(25,min(5,system.attributes.hp.base * 0.2))",
-            "predicate": [],
-            "ignored": false,
-            "method": 2,
-            "phase": "initial"
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.speMultiplier",
-            "value": "@actor.system.modifiers.speMultiplier * -0.15",
+            "value": "max(25,min(5,@actor.system.attributes.hp.base * 0.2))",
             "predicate": [],
             "phase": "initial",
             "method": 2,
@@ -31,39 +22,48 @@
           },
           {
             "type": "basic",
+            "key": "system.modifiers.speMultiplier",
+            "value": "@actor.system.modifiers.speMultiplier * -0.15",
+            "predicate": [],
+            "method": 1,
+            "phase": "initial",
+            "ignored": false
+          },
+          {
+            "type": "basic",
             "key": "system.modifiers.atkMultiplier",
             "value": 0.05,
             "predicate": [],
-            "ignored": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false
           },
           {
             "type": "basic",
             "key": "system.modifiers.defMultiplier",
             "value": 0.05,
             "predicate": [],
-            "ignored": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false
           },
           {
             "type": "basic",
             "key": "system.modifiers.spaMultiplier",
             "value": 0.05,
             "predicate": [],
-            "ignored": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false
           },
           {
             "type": "basic",
             "key": "system.modifiers.spdMultiplier",
             "value": 0.05,
             "predicate": [],
-            "ignored": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false
           },
           {
             "type": "ephemeral-modifier",
@@ -71,10 +71,10 @@
             "value": 6,
             "predicate": [],
             "label": "Megafaunic (Acc)",
-            "ignored": false,
-            "hideIfDisabled": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false,
+            "hideIfDisabled": false
           },
           {
             "type": "ephemeral-modifier",
@@ -82,14 +82,13 @@
             "value": 6,
             "predicate": [],
             "label": "Megafaunic (Acc)",
-            "ignored": false,
-            "hideIfDisabled": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false,
+            "hideIfDisabled": false
           },
           {
             "type": "roll-option",
-            "key": "",
             "value": "megafaunic-sizes:active",
             "predicate": [],
             "domain": "all",
@@ -98,10 +97,11 @@
             "count": false,
             "state": true,
             "alwaysActive": false,
-            "ignored": false,
-            "suboptions": [],
+            "phase": "initial",
+            "key": "",
             "method": 2,
-            "phase": "initial"
+            "ignored": false,
+            "suboptions": []
           },
           {
             "type": "ephemeral-modifier",
@@ -117,10 +117,10 @@
               }
             ],
             "label": "Megafaunic (Dmg)",
-            "ignored": false,
-            "hideIfDisabled": true,
             "method": 1,
-            "phase": "initial"
+            "phase": "initial",
+            "ignored": false,
+            "hideIfDisabled": false
           },
           {
             "type": "percentile-modifier",
@@ -136,10 +136,10 @@
               }
             ],
             "label": "Megafaunic (Dmg)",
-            "ignored": false,
-            "hideIfDisabled": true,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false,
+            "hideIfDisabled": false
           },
           {
             "type": "percentile-modifier",
@@ -155,10 +155,10 @@
               }
             ],
             "label": "Megafaunic (Acc)",
-            "ignored": false,
-            "hideIfDisabled": true,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false,
+            "hideIfDisabled": false
           },
           {
             "type": "ephemeral-effect",
@@ -176,14 +176,14 @@
             "affects": "origin",
             "alterations": [
               {
+                "method": 5,
                 "property": "system.changes.0.value",
-                "value": -10,
-                "method": 5
+                "value": -10
               }
             ],
-            "ignored": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false
           },
           {
             "type": "ephemeral-effect",
@@ -201,14 +201,14 @@
             "affects": "origin",
             "alterations": [
               {
+                "method": 5,
                 "property": "system.changes.0.value",
-                "value": -10,
-                "method": 5
+                "value": -10
               }
             ],
-            "ignored": false,
+            "phase": "initial",
             "method": 2,
-            "phase": "initial"
+            "ignored": false
           }
         ],
         "slug": null,
@@ -236,12 +236,12 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "14.361",
+        "coreVersion": "14.364",
         "systemId": "ptr2e",
-        "systemVersion": "1.5.0.beta",
+        "systemVersion": "1.7.6.beta",
         "createdTime": 1772806907306,
-        "modifiedTime": 1772810820929,
-        "lastModifiedBy": "Bk6N5iKyebvEVXhL"
+        "modifiedTime": 1782867991452,
+        "lastModifiedBy": "dgye2I5sN06rQmNS"
       },
       "start": null,
       "showIcon": 1,

@@ -66,7 +66,7 @@
           {
             "type": "basic",
             "key": "system.attributes.hp.base",
-            "value": "max(40,min(10,system.attributes.hp.base * 0.3))",
+            "value": "max(40,min(10,@actor.system.attributes.hp.base * 0.3))",
             "predicate": [],
             "ignored": false,
             "method": 2,
@@ -123,6 +123,8 @@
             "value": 9,
             "predicate": [],
             "label": "Megafaunic (Acc)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": false,
             "method": 2,
@@ -134,6 +136,8 @@
             "value": 9,
             "predicate": [],
             "label": "Megafaunic (Acc)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": false,
             "method": 2,
@@ -141,7 +145,6 @@
           },
           {
             "type": "roll-option",
-            "key": "",
             "value": "gigafaunic-sizes:active",
             "predicate": [],
             "domain": "all",
@@ -150,6 +153,9 @@
             "count": false,
             "state": true,
             "alwaysActive": false,
+            "phase": "initial",
+            "key": "",
+            "method": 2,
             "ignored": false,
             "suboptions": [],
             "method": 2,
@@ -169,6 +175,8 @@
               }
             ],
             "label": "Gigafaunic (CRIT)",
+            "method": 1,
+            "phase": "initial",
             "ignored": false,
             "hideIfDisabled": true,
             "method": 1,
@@ -188,6 +196,8 @@
               }
             ],
             "label": "Gigafaunic (Dmg)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": false,
             "method": 2,
@@ -222,9 +232,9 @@
             "affects": "origin",
             "alterations": [
               {
+                "method": 5,
                 "property": "system.changes.0.value",
-                "value": -15,
-                "method": 5
+                "value": -15
               }
             ],
             "ignored": false,
@@ -247,9 +257,9 @@
             "affects": "origin",
             "alterations": [
               {
+                "method": 5,
                 "property": "system.changes.0.value",
-                "value": -15,
-                "method": 5
+                "value": -15
               }
             ],
             "ignored": false,

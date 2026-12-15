@@ -27,6 +27,11 @@
         <span class="action-name name">{{action.name}}</span>
         <div class="action-controls item-controls">
             <a class="item-control item-to-chat" data-tooltip="Send Ability to chat"><i class="fas fa-external-link-alt"></i></a>
+            {{#if (and action.system.regionUuid (eq action.system.regionMode "projection"))}}
+                <a class="item-control item-region-toggle" data-tooltip="{{#if action.system.regionEnabled}}{{localize "PTR2E.Ability.regionProjection.disable"}}{{else}}{{localize "PTR2E.Ability.regionProjection.enable"}}{{/if}}" aria-label="{{#if action.system.regionEnabled}}{{localize "PTR2E.Ability.regionProjection.disable"}}{{else}}{{localize "PTR2E.Ability.regionProjection.enable"}}{{/if}}">
+                    <i class="fas {{#if action.system.regionEnabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+                </a>
+            {{/if}}
             <a class="item-control item-edit" data-tooltip="Edit Ability"><i class="fas fa-edit"></i></a>
             {{#unless (isdefined slot)}}
                 <a class="item-control item-delete" data-tooltip="Delete Ability"><i class="fas fa-trash"></i></a>
