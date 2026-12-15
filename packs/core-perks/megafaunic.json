@@ -23,11 +23,11 @@
           {
             "type": "basic",
             "key": "system.modifiers.speMultiplier",
-            "value": 0.85,
+            "value": "@actor.system.modifiers.speMultiplier * -0.15",
             "predicate": [],
-            "ignored": false,
-            "method": 1,
-            "phase": "initial"
+            "phase": "initial",
+            "method": 2,
+            "ignored": false
           },
           {
             "type": "basic",
@@ -118,7 +118,7 @@
             ],
             "label": "Megafaunic (Dmg)",
             "ignored": false,
-            "hideIfDisabled": false,
+            "hideIfDisabled": true,
             "method": 1,
             "phase": "initial"
           },
@@ -137,7 +137,7 @@
             ],
             "label": "Megafaunic (Dmg)",
             "ignored": false,
-            "hideIfDisabled": false,
+            "hideIfDisabled": true,
             "method": 2,
             "phase": "initial"
           },
@@ -156,14 +156,14 @@
             ],
             "label": "Megafaunic (Acc)",
             "ignored": false,
-            "hideIfDisabled": false,
+            "hideIfDisabled": true,
             "method": 2,
             "phase": "initial"
           },
           {
             "type": "ephemeral-effect",
             "key": "attack",
-            "value": "Compendium.ptr2e.core-effects.Item.auJlcV40ua09ITga",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.auJlcV40ua09ITga",
             "predicate": [
               "megafaunic-sizes:active",
               {
@@ -188,7 +188,7 @@
           {
             "type": "ephemeral-effect",
             "key": "generic",
-            "value": "Compendium.ptr2e.core-effects.Item.auJlcV40ua09ITga",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.auJlcV40ua09ITga",
             "predicate": [
               "megafaunic-sizes:active",
               {
