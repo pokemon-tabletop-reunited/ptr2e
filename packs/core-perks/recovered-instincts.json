@@ -12,18 +12,6 @@
       "system": {
         "changes": [
           {
-            "type": "flat-modifier",
-            "key": "check",
-            "value": 10,
-            "predicate": [],
-            "label": "Recovered Instincts (Skill)",
-            "priority": null,
-            "phase": "initial",
-            "method": 2,
-            "ignored": false,
-            "hideIfDisabled": false
-          },
-          {
             "type": "roll-effect",
             "key": "attack",
             "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.advancecondition",
@@ -35,7 +23,7 @@
               {
                 "method": 5,
                 "property": "system.amount",
-                "value": 30
+                "value": 20
               }
             ],
             "dontMerge": false,
@@ -56,7 +44,7 @@
               {
                 "method": 5,
                 "property": "system.amount",
-                "value": 30
+                "value": 20
               }
             ],
             "dontMerge": false,
@@ -79,7 +67,7 @@
               {
                 "method": 5,
                 "property": "system.amount",
-                "value": 30
+                "value": 20
               }
             ],
             "dontMerge": false,
@@ -100,7 +88,7 @@
               {
                 "method": 5,
                 "property": "system.amount",
-                "value": 30
+                "value": 20
               }
             ],
             "dontMerge": false,
@@ -108,59 +96,6 @@
             "label": "Recovered Instincts (Crit)",
             "method": 2,
             "ignored": false
-          },
-          {
-            "type": "roll-effect",
-            "key": "negative-stage-change-trait-applied",
-            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.advancecondition",
-            "predicate": [],
-            "chance": 30,
-            "isFixedChance": false,
-            "affects": "defensive",
-            "alterations": [
-              {
-                "method": 5,
-                "property": "system.amount",
-                "value": 30
-              }
-            ],
-            "dontMerge": false,
-            "phase": "initial",
-            "label": "Recovered Instincts (Neg. Stage)",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "roll-effect",
-            "key": "major-affliction-trait-applied",
-            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.advancecondition",
-            "predicate": [],
-            "chance": 30,
-            "isFixedChance": false,
-            "affects": "defensive",
-            "alterations": [
-              {
-                "method": 5,
-                "property": "system.amount",
-                "value": 30
-              }
-            ],
-            "dontMerge": false,
-            "phase": "initial",
-            "label": "Recovered Instincts (Mjr Aff)",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "percentile-modifier",
-            "value": 15,
-            "phase": "initial",
-            "predicate": [],
-            "label": "Recovered Instincts (Acc)",
-            "key": "attack-accuracy",
-            "method": 2,
-            "ignored": false,
-            "hideIfDisabled": false
           }
         ],
         "slug": null,
@@ -215,7 +150,7 @@
     },
     "actions": [],
     "slug": "recovered-instincts",
-    "description": "<p>The user has reawakened the survival instincts they once required in the ancient past.</p><p>The user may learn any one move from the @Trait[fossil] Tutor List, and may learn two other Moves from any of their Tutor Lists, up to their Grade.</p><p>The user has a +10 bonus to Skill Checks, their Attacks have +15% Accuracy, and they have a 30% chance to gain @Affliction[advance 20] upon resolving an Attack or Action, when hit by a super effective Attack or Critical Hit, or when they gain a @Trait[major-affliction] or @Trait[negative-stage-change] effect.</p>",
+    "description": "<p>The user has reawakened the survival instincts they once required in the ancient past.</p><p>The user may learn may learn two  Moves from any of their Tutor Lists, up to their Grade.</p><p>The user has a 30% chance to gain @Affliction[advance 20] upon resolving an Attack or Action or when hit by a super effective Attack or Critical Hit.</p>",
     "traits": [],
     "prerequisites": [
       "trait:fossil",
