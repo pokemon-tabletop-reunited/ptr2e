@@ -14,7 +14,7 @@
           {
             "type": "basic",
             "key": "system.attributes.hp.base",
-            "value": "max(25,min(5,system.attributes.hp.base * 0.2))",
+            "value": "max(25,min(5,@actor.system.attributes.hp.base * 0.2))",
             "predicate": [],
             "ignored": false,
             "method": 2,
@@ -71,6 +71,8 @@
             "value": 6,
             "predicate": [],
             "label": "Megafaunic (Acc)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": false,
             "method": 2,
@@ -82,6 +84,8 @@
             "value": 6,
             "predicate": [],
             "label": "Megafaunic (Acc)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": false,
             "method": 2,
@@ -89,7 +93,6 @@
           },
           {
             "type": "roll-option",
-            "key": "",
             "value": "megafaunic-sizes:active",
             "predicate": [],
             "domain": "all",
@@ -98,6 +101,9 @@
             "count": false,
             "state": true,
             "alwaysActive": false,
+            "phase": "initial",
+            "key": "",
+            "method": 2,
             "ignored": false,
             "suboptions": [],
             "method": 2,
@@ -117,6 +123,8 @@
               }
             ],
             "label": "Megafaunic (Dmg)",
+            "method": 1,
+            "phase": "initial",
             "ignored": false,
             "hideIfDisabled": true,
             "method": 1,
@@ -136,6 +144,8 @@
               }
             ],
             "label": "Megafaunic (Dmg)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": true,
             "method": 2,
@@ -155,6 +165,8 @@
               }
             ],
             "label": "Megafaunic (Acc)",
+            "phase": "initial",
+            "method": 2,
             "ignored": false,
             "hideIfDisabled": true,
             "method": 2,
@@ -176,9 +188,9 @@
             "affects": "origin",
             "alterations": [
               {
+                "method": 5,
                 "property": "system.changes.0.value",
-                "value": -10,
-                "method": 5
+                "value": -10
               }
             ],
             "ignored": false,
@@ -201,9 +213,9 @@
             "affects": "origin",
             "alterations": [
               {
+                "method": 5,
                 "property": "system.changes.0.value",
-                "value": -10,
-                "method": 5
+                "value": -10
               }
             ],
             "ignored": false,
@@ -238,7 +250,7 @@
         "exportSource": null,
         "coreVersion": "14.361",
         "systemId": "ptr2e",
-        "systemVersion": "1.5.0.beta",
+        "systemVersion": "1.7.6.beta",
         "createdTime": 1772806907306,
         "modifiedTime": 1772810820929,
         "lastModifiedBy": "Bk6N5iKyebvEVXhL"
