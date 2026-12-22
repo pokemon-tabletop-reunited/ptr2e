@@ -12,309 +12,63 @@
       "system": {
         "changes": [
           {
-            "type": "basic",
-            "key": "system.modifiers.defMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.def.base)/0.05)/10000,0)",
+            "type": "ephemeral-modifier",
+            "key": "damaging-attack-damage-percentile",
+            "value": -15,
             "predicate": [
               {
-                "not": "trait:fully-evolved"
+                "not": "attack:type:rock"
               }
             ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
+            "hideIfDisabled": true,
+            "label": "Non-Rock Damage",
+            "ignored": false,
+            "method": 2
           },
           {
-            "type": "basic",
-            "key": "system.modifiers.defMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.def.base)/0.05)/10000,0)",
-            "predicate": [
-              "item:ability:fossilized:active",
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.def.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.defMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.def.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "item:ability:fossilized:active",
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.defMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.hpMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.hp.base)/0.05)/10000,0)",
+            "type": "ephemeral-effect",
+            "key": "attack",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.CekJx2L2a3x60g1b",
             "predicate": [
               {
-                "not": "trait:fully-evolved"
+                "not": "attack:type:rock"
               }
             ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.hpMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.hp.base)/0.05)/10000,0)",
-            "predicate": [
-              "item:ability:fossilized:active",
+            "affects": "defensive",
+            "alterations": [
               {
-                "not": "trait:fully-evolved"
+                "property": "system.changes.0.value",
+                "value": 15,
+                "method": 5
               }
             ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
+            "label": "Non-Rock RES",
+            "ignored": false,
+            "method": 2
+          },
+          {
+            "type": "percentile-modifier",
+            "key": "damaging-attack-damage",
+            "value": 10,
+            "predicate": [],
+            "label": "Echo of the Lost World",
+            "hideIfDisabled": true,
+            "ignored": false,
+            "method": 2
           },
           {
             "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.hp.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.hpMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.hp.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "item:ability:fossilized:active",
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.hpMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.spaMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.spa.base)/0.05)/10000,0)",
-            "predicate": [
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.spaMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.spa.base)/0.05)/10000,0)",
-            "predicate": [
-              "item:ability:fossilized:active",
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.spa.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.spaMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.spa.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "item:ability:fossilized:active",
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.spaMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.spdMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.spd.base)/0.05)/10000,0)",
-            "predicate": [
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.spdMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.spd.base)/0.05)/10000,0)",
-            "predicate": [
-              "item:ability:fossilized:active",
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.spd.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.spdMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.spd.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "item:ability:fossilized:active",
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.spdMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.speMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.spe.base)/0.05)/10000,0)",
-            "predicate": [
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.speMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.spe.base)/0.05)/10000,0)",
-            "predicate": [
-              "item:ability:fossilized:active",
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.spe.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.speMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.spe.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "item:ability:fossilized:active",
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.speMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.atkMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.atk.base)/0.05)/10000,0)",
-            "predicate": [
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "key": "system.modifiers.atkMultiplier",
-            "value": "max(ceil((100-@actor.system.attributes.atk.base)/0.05)/10000,0)",
-            "predicate": [
-              "item:ability:fossilized:active",
-              {
-                "not": "trait:fully-evolved"
-              }
-            ],
-            "phase": "initial",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.atk.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.atkMultiplier",
-            "method": 2,
-            "ignored": false
-          },
-          {
-            "type": "basic",
-            "value": "max(ceil((130-@actor.system.attributes.atk.base)/0.065)/10000,0)",
-            "phase": "initial",
-            "predicate": [
-              "item:ability:fossilized:active",
-              "trait:fully-evolved"
-            ],
-            "key": "system.modifiers.atkMultiplier",
-            "method": 2,
-            "ignored": false
+            "key": "system.modifiers.effectChance",
+            "value": 5,
+            "predicate": [],
+            "ignored": false,
+            "method": 2
           }
+        ],
         ],
         "slug": null,
         "traits": [],
-        "removeAfterCombat": true,
+        "removeAfterCombat": false,
         "removeOnRecall": false,
         "removeAfterAttacking": false,
         "removeAfterAttacked": false,
@@ -364,7 +118,7 @@
     },
     "actions": [],
     "slug": "echo-of-the-lost-world",
-    "description": "<p>The user is a vestige of a long-forgotten time - when nature was more fierce and survival more uncertain. As such, the user is naturally hardier and stronger than initally expected.</p><p>The user may learn any one move from the @Trait[fossil] Tutor List, and may learn two other Moves from any of their Tutor Lists, up to their Grade.</p><p>The user's Stats are increased, based on how close each of their Base Stats are to 100 if not @Trait[fully-evolved] and 130 if they are @Trait[fully-evolved), with this amount doubled if the user has Fossilized slotted.</p>",
+    "description": "<p>The user is a vestige of a long-forgotten time - when nature was more fierce and survival more uncertain. As such, the user is naturally hardier and stronger than initally expected.</p><p>The user may learn may learn two Moves from any of their Tutor Lists, up to their Grade.</p><p>The user takes 15% less damage from and has +15% RES against non-@Trait[rock] Type  Attacks. Additionally, the user's Attacks deal 10% more damage and have +5% Base Effect Chance.</p>",
     "traits": [],
     "prerequisites": [
       "trait:fossil",
