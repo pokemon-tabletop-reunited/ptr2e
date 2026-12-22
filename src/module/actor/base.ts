@@ -1346,7 +1346,7 @@ class ActorPTR2e<
     }
 
     if (isAcePerishing) {
-      const weary = await fu.fromUuid<ActiveEffectPTR2e>("Compendium.ptr2e.core-effects.Item.wearyconditiitem");
+      const weary = await fu.fromUuid<ActiveEffectPTR2e>("Compendium.ptr2e.core-effects-new.ActiveEffect.wearyconditiitem");
       if (weary) {
         batch.push({
           action: "create",
@@ -2482,7 +2482,6 @@ class ActorPTR2e<
   ) {
     super._onCreateDescendantDocuments(parent, collection, documents, results, options, userId);
     if (game.users.activeGM?.id !== game.user.id) return;
-    if (!this.unconnectedRoots.length) return;
 
     function isEffect(
       collection: "effects" | "items",
@@ -2522,8 +2521,7 @@ class ActorPTR2e<
       }
     }
 
-    const perks = documents.filter((d) => d.type === "perk") as PerkPTR2e[];
-    if (!perks.length) return;
+
 
   }
 
