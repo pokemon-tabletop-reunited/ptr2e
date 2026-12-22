@@ -42,110 +42,11 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.NPxe9cSgpx1PJj10",
+    "regionEnabled": true,
+    "regionMode": "projection"
   },
   "_id": "qTEHzVYL4axnlRO7",
-  "effects": [
-    {
-      "name": "Pollen Field (Aura)",
-      "type": "passive",
-      "_id": "10vyE5ODvV2YCOf9",
-      "img": "systems/ptr2e/img/svg/bug_icon.svg",
-      "system": {
-        "changes": [
-          {
-            "type": "aura",
-            "key": "",
-            "value": 0,
-            "predicate": [
-              "pollen-field:active"
-            ],
-            "priority": null,
-            "ignored": false,
-            "radius": 5,
-            "effects": [
-              {
-                "uuid": "Compendium.ptr2e.core-effects-new.ActiveEffect.jCPr4ariOybbM3ci",
-                "affects": "allies",
-                "events": [
-                  "enter"
-                ],
-                "removeOnExit": true,
-                "includesSelf": true,
-                "appliesSelfOnly": false,
-                "predicate": [
-                  "target:trait:bug"
-                ]
-              }
-            ],
-            "appearance": {
-              "border": {
-                "color": "#FF0000",
-                "alpha": 0.75
-              },
-              "highlight": {
-                "color": "user-color",
-                "alpha": 0.25
-              },
-              "texture": null
-            },
-            "mergeExisting": true,
-            "method": 2,
-            "phase": "initial"
-          },
-          {
-            "type": "roll-option",
-            "key": "",
-            "value": "pollen-field:active",
-            "predicate": [],
-            "domain": "all",
-            "toggleable": true,
-            "count": false,
-            "label": "Pollen Field",
-            "state": true,
-            "alwaysActive": false,
-            "ignored": false,
-            "suboptions": [],
-            "method": 2,
-            "phase": "initial"
-          }
-        ],
-        "slug": null,
-        "traits": [],
-        "removeAfterCombat": true,
-        "removeOnRecall": false,
-        "stacks": 0,
-        "removeAfterAttacking": false,
-        "removeAfterAttacked": false
-      },
-      "disabled": false,
-      "duration": {
-        "units": "turns",
-        "value": null,
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14.363",
-        "systemId": "ptr2e",
-        "systemVersion": "1.7.6.beta",
-        "createdTime": 1732752558691,
-        "modifiedTime": 1779576855525,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
-        "exportSource": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null
-    }
-  ]
+  "effects": []
 }

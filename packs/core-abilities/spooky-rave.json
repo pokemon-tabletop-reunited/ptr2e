@@ -42,109 +42,11 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.baeMztSUsW6DEuUM",
+    "regionEnabled": true,
+    "regionMode": "projection"
   },
   "_id": "0ioh3IBCKkmNBtgn",
-  "effects": [
-    {
-      "name": "Spooky Rave",
-      "type": "passive",
-      "_id": "6ffBMFbBC16F68L4",
-      "img": "systems/ptr2e/img/icons/effect_icon.webp",
-      "system": {
-        "changes": [
-          {
-            "type": "roll-option",
-            "key": "ghost-attack-power",
-            "value": "spooky-rave:active",
-            "predicate": [],
-            "label": "Spooky Rave",
-            "priority": null,
-            "phase": "initial",
-            "domain": "all",
-            "toggleable": true,
-            "count": false,
-            "state": true,
-            "alwaysActive": false,
-            "method": 2,
-            "ignored": false,
-            "suboptions": []
-          },
-          {
-            "type": "aura",
-            "key": "",
-            "value": 0,
-            "predicate": [
-              "spooky-rave:active"
-            ],
-            "priority": null,
-            "ignored": false,
-            "radius": 5,
-            "effects": [
-              {
-                "uuid": "Compendium.ptr2e.core-effects-new.ActiveEffect.Qb2NRhzqfbXgU7t9",
-                "affects": "allies",
-                "events": [
-                  "enter"
-                ],
-                "removeOnExit": true,
-                "includesSelf": true,
-                "appliesSelfOnly": false,
-                "predicate": []
-              }
-            ],
-            "appearance": {
-              "border": {
-                "color": "#FF0000",
-                "alpha": 0.75
-              },
-              "highlight": {
-                "color": "user-color",
-                "alpha": 0.25
-              },
-              "texture": null
-            },
-            "mergeExisting": true,
-            "method": 2,
-            "phase": "initial"
-          }
-        ],
-        "slug": null,
-        "traits": [],
-        "removeAfterCombat": true,
-        "removeOnRecall": false,
-        "stacks": 0,
-        "removeAfterAttacking": false,
-        "removeAfterAttacked": false
-      },
-      "disabled": false,
-      "duration": {
-        "units": "turns",
-        "value": null,
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14.363",
-        "systemId": "ptr2e",
-        "systemVersion": "1.7.6.beta",
-        "createdTime": 1722262545376,
-        "modifiedTime": 1779573583787,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
-        "exportSource": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null
-    }
-  ]
+  "effects": []
 }

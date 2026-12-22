@@ -42,110 +42,11 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.9ylwq0SplpFKhrH0",
+    "regionEnabled": true,
+    "regionMode": "projection"
   },
   "_id": "HKudkInf0tUeQvHe",
-  "effects": [
-    {
-      "name": "Dazzle Camo",
-      "type": "passive",
-      "_id": "kRAzwod1qzbAO5gC",
-      "img": "systems/ptr2e/img/icons/effect_icon.webp",
-      "system": {
-        "changes": [
-          {
-            "type": "roll-option",
-            "value": "dazzle-camo:active",
-            "predicate": [],
-            "domain": "all",
-            "label": "Dazzle Camo",
-            "toggleable": true,
-            "count": false,
-            "state": true,
-            "alwaysActive": false,
-            "phase": "initial",
-            "key": "",
-            "method": 2,
-            "ignored": false,
-            "suboptions": []
-          },
-          {
-            "type": "aura",
-            "key": "",
-            "value": 0,
-            "predicate": [
-              "dazzle-camo:active"
-            ],
-            "ignored": false,
-            "radius": 5,
-            "effects": [
-              {
-                "uuid": "Compendium.ptr2e.core-effects-new.ActiveEffect.8fXX3s5sxxLXvGPv",
-                "affects": "allies",
-                "events": [
-                  "enter"
-                ],
-                "removeOnExit": true,
-                "includesSelf": true,
-                "appliesSelfOnly": false,
-                "predicate": [
-                  "target:trait:flying"
-                ]
-              }
-            ],
-            "appearance": {
-              "border": {
-                "color": "#FF0000",
-                "alpha": 0.75
-              },
-              "highlight": {
-                "color": "user-color",
-                "alpha": 0.25
-              },
-              "texture": null
-            },
-            "mergeExisting": true,
-            "priority": null,
-            "method": 2,
-            "phase": "initial"
-          }
-        ],
-        "slug": null,
-        "traits": [],
-        "removeAfterCombat": true,
-        "removeOnRecall": false,
-        "removeAfterAttacking": false,
-        "removeAfterAttacked": false,
-        "stacks": 0
-      },
-      "disabled": false,
-      "duration": {
-        "units": "turns",
-        "value": null,
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.363",
-        "systemId": "ptr2e",
-        "systemVersion": "1.7.6.beta",
-        "createdTime": 1765239372320,
-        "modifiedTime": 1779575858104,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR"
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "flags": {}
-    }
-  ]
+  "effects": []
 }

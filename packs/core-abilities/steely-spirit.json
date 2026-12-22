@@ -42,108 +42,11 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.jW1R4t72VRdnJ55g",
+    "regionEnabled": true,
+    "regionMode": "projection"
   },
   "_id": "vKIIUC1Pk43pOuWS",
-  "effects": [
-    {
-      "name": "Steely Spirit",
-      "type": "passive",
-      "_id": "yNQmVVaaaR9Z9aw6",
-      "img": "systems/ptr2e/img/icons/effect_icon.webp",
-      "system": {
-        "changes": [
-          {
-            "type": "roll-option",
-            "key": "steel-attack-power",
-            "value": "steely-spirit-active",
-            "predicate": [],
-            "label": "Steely Spirit",
-            "priority": null,
-            "phase": "initial",
-            "domain": "all",
-            "toggleable": false,
-            "count": false,
-            "method": 2,
-            "ignored": false,
-            "suboptions": [],
-            "state": true
-          },
-          {
-            "type": "aura",
-            "key": "",
-            "value": 0,
-            "predicate": [
-              "steely-spirit:active"
-            ],
-            "priority": null,
-            "ignored": false,
-            "radius": 5,
-            "effects": [
-              {
-                "uuid": "Compendium.ptr2e.core-effects-new.ActiveEffect.n5ovjaZcvGNDIFoK",
-                "affects": "allies",
-                "events": [
-                  "enter"
-                ],
-                "removeOnExit": true,
-                "includesSelf": true,
-                "appliesSelfOnly": false,
-                "predicate": []
-              }
-            ],
-            "appearance": {
-              "border": {
-                "color": "#FF0000",
-                "alpha": 0.75
-              },
-              "highlight": {
-                "color": "user-color",
-                "alpha": 0.25
-              },
-              "texture": null
-            },
-            "mergeExisting": true,
-            "method": 2,
-            "phase": "initial"
-          }
-        ],
-        "slug": null,
-        "traits": [],
-        "removeAfterCombat": true,
-        "removeOnRecall": false,
-        "stacks": 0,
-        "removeAfterAttacking": false,
-        "removeAfterAttacked": false
-      },
-      "disabled": false,
-      "duration": {
-        "units": "turns",
-        "value": null,
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14.363",
-        "systemId": "ptr2e",
-        "systemVersion": "1.7.6.beta",
-        "createdTime": 1722262721413,
-        "modifiedTime": 1779574916319,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
-        "exportSource": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null
-    }
-  ]
+  "effects": []
 }

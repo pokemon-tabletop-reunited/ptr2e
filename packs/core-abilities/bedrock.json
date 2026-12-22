@@ -42,110 +42,11 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.Xy7UQljJvx5b6dHG",
+    "regionEnabled": true,
+    "regionMode": "projection"
   },
   "_id": "kqv8NWBNMLiWFL3S",
-  "effects": [
-    {
-      "name": "Bedrock",
-      "type": "passive",
-      "_id": "qHL6dSxopJ316jyM",
-      "img": "systems/ptr2e/img/icons/effect_icon.webp",
-      "system": {
-        "changes": [
-          {
-            "type": "roll-option",
-            "value": "bedrock:active",
-            "predicate": [],
-            "domain": "all",
-            "toggleable": true,
-            "count": false,
-            "state": true,
-            "label": "Bedrock",
-            "alwaysActive": false,
-            "phase": "initial",
-            "key": "",
-            "method": 2,
-            "ignored": false,
-            "suboptions": []
-          },
-          {
-            "type": "aura",
-            "key": "",
-            "value": 0,
-            "predicate": [
-              "bedrock:active"
-            ],
-            "ignored": false,
-            "radius": 5,
-            "effects": [
-              {
-                "uuid": "Compendium.ptr2e.core-effects-new.ActiveEffect.Y8GBj2n6aAO3QkzV",
-                "affects": "allies",
-                "events": [
-                  "enter"
-                ],
-                "removeOnExit": true,
-                "includesSelf": true,
-                "appliesSelfOnly": false,
-                "predicate": [
-                  "target:trait:rock"
-                ]
-              }
-            ],
-            "appearance": {
-              "border": {
-                "color": "#FF0000",
-                "alpha": 0.75
-              },
-              "highlight": {
-                "color": "user-color",
-                "alpha": 0.25
-              },
-              "texture": null
-            },
-            "mergeExisting": true,
-            "priority": null,
-            "method": 2,
-            "phase": "initial"
-          }
-        ],
-        "slug": null,
-        "traits": [],
-        "removeAfterCombat": true,
-        "removeOnRecall": false,
-        "removeAfterAttacking": false,
-        "removeAfterAttacked": false,
-        "stacks": 0
-      },
-      "disabled": false,
-      "duration": {
-        "units": "turns",
-        "value": null,
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null,
-        "coreVersion": "14.363",
-        "systemId": "ptr2e",
-        "systemVersion": "1.7.6.beta",
-        "createdTime": 1753713349072,
-        "modifiedTime": 1779575694269,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR"
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null
-    }
-  ]
+  "effects": []
 }

@@ -42,109 +42,11 @@
         "PTR 2e Team"
       ],
       "notes": ""
-    }
+    },
+    "regionUuid": "Compendium.ptr2e.core-scene-regions.Item.A360jdZ7cF8C0Rsi",
+    "regionEnabled": true,
+    "regionMode": "projection"
   },
   "_id": "PjpqInALyrcWNWit",
-  "effects": [
-    {
-      "name": "Think Tank",
-      "type": "passive",
-      "_id": "KiRKBMRD850mGyjj",
-      "img": "systems/ptr2e/img/icons/effect_icon.webp",
-      "system": {
-        "changes": [
-          {
-            "type": "roll-option",
-            "key": "psychic-attack-power",
-            "value": "think-tank:active",
-            "predicate": [],
-            "label": "Think Tank",
-            "priority": null,
-            "phase": "initial",
-            "domain": "all",
-            "toggleable": true,
-            "count": false,
-            "state": true,
-            "alwaysActive": false,
-            "method": 2,
-            "ignored": false,
-            "suboptions": []
-          },
-          {
-            "type": "aura",
-            "key": "",
-            "value": 0,
-            "predicate": [
-              "think-tank:active"
-            ],
-            "priority": null,
-            "ignored": false,
-            "radius": 5,
-            "effects": [
-              {
-                "uuid": "Compendium.ptr2e.core-effects-new.ActiveEffect.E3etpjryq2wb5GHh",
-                "affects": "allies",
-                "events": [
-                  "enter"
-                ],
-                "removeOnExit": true,
-                "includesSelf": true,
-                "appliesSelfOnly": false,
-                "predicate": []
-              }
-            ],
-            "appearance": {
-              "border": {
-                "color": "#FF0000",
-                "alpha": 0.75
-              },
-              "highlight": {
-                "color": "user-color",
-                "alpha": 0.25
-              },
-              "texture": null
-            },
-            "mergeExisting": true,
-            "method": 2,
-            "phase": "initial"
-          }
-        ],
-        "slug": null,
-        "traits": [],
-        "removeAfterCombat": true,
-        "removeOnRecall": false,
-        "stacks": 0,
-        "removeAfterAttacking": false,
-        "removeAfterAttacked": false
-      },
-      "disabled": false,
-      "duration": {
-        "units": "turns",
-        "value": null,
-        "expiry": null,
-        "expired": false
-      },
-      "description": "",
-      "origin": null,
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14.363",
-        "systemId": "ptr2e",
-        "systemVersion": "1.7.6.beta",
-        "createdTime": 1722262998960,
-        "modifiedTime": 1779573870421,
-        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
-        "exportSource": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null
-    }
-  ]
+  "effects": []
 }
