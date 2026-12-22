@@ -1,0 +1,75 @@
+{
+  "name": "Karmic Tally",
+  "type": "perk",
+  "system": {
+    "_migration": {
+      "version": 0.113,
+      "previous": null
+    },
+    "publication": {
+      "source": "PTR 2e Core",
+      "authors": [
+        "Fox"
+      ],
+      "notes": ""
+    },
+    "actions": [
+      {
+        "name": "Good Karma",
+        "slug": "good-karma",
+        "description": "<p>During Downtime, the user may make a End of Day Luck. The user gains +4 Luck, in addition to the result of the End of Day Luck roll.</p>",
+        "traits": [
+          "gambler"
+        ],
+        "type": "downtime",
+        "img": "icons/sundries/gaming/magic-eight-ball.webp",
+        "cost": {
+          "activation": "free"
+        },
+        "range": {
+          "target": "self",
+          "unit": "m"
+        }
+      }
+    ],
+    "slug": "karmic-tally",
+    "description": "<p>You can spend some Downtime monitoring and reflecting on your Karma, doing your best to remain on the good side whatever higher powers might be above you in the cosmic hierarchy.</p><p>The user gains the Good Karma Action.</p>",
+    "traits": [
+      "gambler"
+    ],
+    "prerequisites": [],
+    "autoUnlock": [],
+    "cost": 2,
+    "design": {
+      "arena": "mental",
+      "approach": "finesse",
+      "archetype": "gambler"
+    },
+    "global": true,
+    "webs": [],
+    "traitWebs": [],
+    "nodes": [
+      {
+        "x": 78,
+        "y": 192,
+        "hidden": false,
+        "type": "normal",
+        "connected": [
+          "lucky-duck"
+        ],
+        "config": {
+          "texture": null,
+          "backgroundColor": null,
+          "borderColor": null,
+          "tint": null
+        },
+        "tier": null
+      }
+    ]
+  },
+  "_id": "FP8qSggFRoFEuvn2",
+  "img": "icons/sundries/gaming/magic-eight-ball.webp",
+  "effects": [],
+  "folder": "E5JYWji5073kTXhD",
+  "flags": {}
+}
