@@ -1,11 +1,11 @@
 {
-  "name": "ChthonicTerror",
+  "name": "Chthonic Terror",
   "_id": "1BxjZlaOPUbxtWjZ",
   "type": "perk",
   "img": "systems/ptr2e/img/item-icons/old%20amber.webp",
   "effects": [
     {
-      "name": "ChthonicTerror",
+      "name": "Chthonic Terror",
       "type": "passive",
       "_id": "9WGX0aUkigLcvbjf",
       "img": "systems/ptr2e/img/icons/effect_icon.webp",
@@ -13,49 +13,109 @@
         "changes": [
           {
             "type": "basic",
-            "key": "system.modifiers.effectHitRate",
-            "value": 10,
+            "value": 5,
+            "phase": "initial",
             "predicate": [
               "ability:fossilized:active"
             ],
-            "label": "Fossilized (EHR)",
-            "ignored": false,
-            "method": 2
+            "key": "system.modifiers.effectChance",
+            "method": 2,
+            "ignored": false
           },
           {
             "type": "basic",
+            "value": 10,
+            "phase": "initial",
+            "predicate": [
+              "ability:fossilized:active"
+            ],
             "key": "system.modifiers.effectResistance",
-            "value": 5,
-            "predicate": [
-              "ability:fossilized:active"
-            ],
-            "label": "Fossilized (RES)",
-            "ignored": false,
-            "method": 2
-          },
-          {
-            "type": "percentile-modifier",
-            "key": "attack-damage-percentile",
-            "value": 15,
-            "predicate": [
-              "ability:fossilized:active"
-            ],
-            "label": "Fossilized (Damage Inc.)",
-            "ignored": false,
-            "hideIfDisabled": false,
-            "method": 2
+            "method": 2,
+            "ignored": false
           },
           {
             "type": "ephemeral-modifier",
-            "key": "attack-damage-percentile",
-            "value": -10,
+            "value": -20,
+            "phase": "initial",
             "predicate": [
-              "target:effect:passive:fossilized"
+              "target:ability:fossilized:active"
             ],
-            "label": "Fossilized (Damage Red.)",
+            "key": "attack-damage-percentile",
+            "method": 2,
             "ignored": false,
-            "hideIfDisabled": false,
-            "method": 2
+            "hideIfDisabled": false
+          },
+          {
+            "type": "stage-modifier",
+            "value": 1,
+            "phase": "initial",
+            "predicate": [
+              "effectiveness:super"
+            ],
+            "key": "attack-crit",
+            "label": "ChthonicTerror (Super Eff)",
+            "method": 2,
+            "ignored": false,
+            "hideIfDisabled": false
+          },
+          {
+            "type": "ephemeral-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.auJlcV40ua09ITga",
+            "phase": "initial",
+            "predicate": [],
+            "affects": "self",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.changes.0.value",
+                "value": 30
+              }
+            ],
+            "key": "attack",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.fearcondition000",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 15,
+            "isFixedChance": false,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "duration.turns",
+                "value": 2
+              }
+            ],
+            "dontMerge": false,
+            "key": "attack",
+            "label": "ChthonicTerror (Fear)",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.suppressedcondit",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 15,
+            "isFixedChance": false,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "duration.turns",
+                "value": 2
+              }
+            ],
+            "dontMerge": false,
+            "key": "attack",
+            "label": "ChthonicTerror (Suppressed)",
+            "method": 2,
+            "ignored": false
           }
         ],
         "slug": null,
@@ -110,7 +170,7 @@
     },
     "actions": [],
     "slug": "chthonic-terror",
-    "description": "<p>Effect: While the user has Fossilized slotted, they gains 10% EHR and 5% RES. Additionally, they take 10% less damage from all Attacks, and all of their Attacks deal 15% more damage.</p>",
+    "description": "<p>The user was a member of a particularly dominant species in the distant past - one that not only survived and thrived, but utterly dominated their environment. </p><p>While the user has Fossilized slotted, they gain +5% Base Effect Chance and +10% RES, they take -20% less damage from Attacks, and their Attacks have +1 CRIT and +30% EHR if they are super effective.</p><p>On hit, the user’s Attacks have a 15% chance to inflict @Affliction[fear 2], @Affliction[tormented 2], and @Affliction[suppressed 2].</p>",
     "traits": [
       "fossil"
     ],
