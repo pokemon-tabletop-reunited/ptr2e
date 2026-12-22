@@ -1,0 +1,132 @@
+{
+  "folder": "6pfHHtAvYTEJSQ67",
+  "name": "Meson Cladding Aura",
+  "type": "region",
+  "system": {
+    "_migration": {
+      "version": 0.113,
+      "previous": null
+    },
+    "slug": null,
+    "description": "",
+    "traits": [],
+    "publication": {
+      "source": "",
+      "authors": [],
+      "notes": ""
+    },
+    "region": {
+      "color": "#00ff00",
+      "elevation": {
+        "bottom": 0,
+        "top": 4,
+        "topInclusive": false
+      },
+      "levels": [
+        "defaultLevel0000"
+      ],
+      "restriction": {
+        "enabled": false,
+        "type": "move",
+        "priority": 0
+      },
+      "attachment": {
+        "token": null
+      },
+      "visibility": 2,
+      "highlightMode": "shapes",
+      "displayMeasurements": true,
+      "hidden": false,
+      "name": "Meson Cladding Aura",
+      "_id": "OjSS8895cNDJ4Qdk",
+      "shapes": [
+        {
+          "type": "circle",
+          "x": 1000,
+          "y": 700,
+          "radius": 125,
+          "hole": false,
+          "gridBased": false
+        }
+      ],
+      "behaviors": [
+        {
+          "name": "Apply Meson Cladding",
+          "type": "applyActiveEffect",
+          "_id": "pVJwYgD4tgwxa0Ue",
+          "system": {
+            "effects": [
+              "Compendium.ptr2e.core-effects-new.ActiveEffect.M97v1WmvGjaKOU9P"
+            ],
+            "affects": "ally",
+            "predicate": [
+              "target:trait:nuclear"
+            ],
+            "endCondition": "regionExit"
+          },
+          "disabled": false,
+          "flags": {},
+          "_stats": {
+            "coreVersion": "14.369",
+            "systemId": "ptr2e",
+            "systemVersion": "1.7.9",
+            "createdTime": 1797514815077,
+            "modifiedTime": 1797538197627,
+            "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "locked": false,
+      "ownership": {
+        "default": 0,
+        "VGuCUKsxs9UY3xDR": 3
+      },
+      "flags": {
+        "tokenmagic": {
+          "regionData": {
+            "opacity": 1,
+            "alpha": 0.5
+          },
+          "filters": null,
+          "options": null
+        },
+        "levels-3d-preview": {
+          "regionFx": {
+            "theme": "",
+            "color": null,
+            "intensity": 1,
+            "projection": true,
+            "particles": true
+          }
+        }
+      },
+      "_shapeConstraints": null
+    }
+  },
+  "img": "systems/ptr2e/img/svg/nuclear_icon.svg",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "ptr2e",
+    "systemVersion": "1.7.9",
+    "createdTime": 1797538207339,
+    "modifiedTime": 1797538223498,
+    "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "digimon-neural-hack",
+      "uuid": "Item.YW0w6YgY8qmoA8P3",
+      "coreVersion": "14.369",
+      "systemId": "ptr2e",
+      "systemVersion": "1.7.9"
+    }
+  }
+}
