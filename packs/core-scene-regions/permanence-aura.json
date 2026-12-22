@@ -1,0 +1,130 @@
+{
+  "folder": "6pfHHtAvYTEJSQ67",
+  "name": "Permanence Aura",
+  "type": "region",
+  "system": {
+    "_migration": {
+      "version": 0.113,
+      "previous": null
+    },
+    "slug": null,
+    "description": "",
+    "traits": [],
+    "publication": {
+      "source": "",
+      "authors": [],
+      "notes": ""
+    },
+    "region": {
+      "color": "#000000",
+      "elevation": {
+        "bottom": 0,
+        "top": 4,
+        "topInclusive": false
+      },
+      "levels": [
+        "defaultLevel0000"
+      ],
+      "restriction": {
+        "enabled": false,
+        "type": "move",
+        "priority": 0
+      },
+      "attachment": {
+        "token": null
+      },
+      "visibility": 4,
+      "highlightMode": "shapes",
+      "displayMeasurements": false,
+      "hidden": false,
+      "name": "Permanence Aura",
+      "_id": "SQEVwyzxVz4cSbpG",
+      "shapes": [
+        {
+          "type": "circle",
+          "x": 1000,
+          "y": 700,
+          "radius": 125,
+          "hole": false,
+          "gridBased": false
+        }
+      ],
+      "behaviors": [
+        {
+          "name": "Permanence Aura",
+          "type": "applyActiveEffect",
+          "_id": "vOIsB5CLJlKtinn9",
+          "system": {
+            "effects": [
+              "Compendium.ptr2e.core-effects-new.stuntedcondition"
+            ],
+            "affects": "enemy",
+            "predicate": [],
+            "endCondition": "regionExit"
+          },
+          "disabled": false,
+          "flags": {},
+          "_stats": {
+            "coreVersion": "14.369",
+            "systemId": "ptr2e",
+            "systemVersion": "1.7.9",
+            "createdTime": 1797900101178,
+            "modifiedTime": 1797900640445,
+            "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+            "compendiumSource": null,
+            "duplicateSource": null,
+            "exportSource": null
+          }
+        }
+      ],
+      "locked": false,
+      "ownership": {
+        "default": 0,
+        "VGuCUKsxs9UY3xDR": 3
+      },
+      "flags": {
+        "tokenmagic": {
+          "regionData": {
+            "opacity": 1,
+            "alpha": 0.5
+          },
+          "filters": null,
+          "options": null
+        },
+        "levels-3d-preview": {
+          "regionFx": {
+            "theme": "",
+            "color": null,
+            "intensity": 1,
+            "projection": true,
+            "particles": true
+          }
+        }
+      },
+      "_shapeConstraints": null
+    }
+  },
+  "img": "icons/svg/paralysis.svg",
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "ptr2e",
+    "systemVersion": "1.7.9",
+    "createdTime": 1797900650303,
+    "modifiedTime": 1797900673338,
+    "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "digimon-neural-hack",
+      "uuid": "Item.WjW6OIBVojZY7rj0",
+      "coreVersion": "14.369",
+      "systemId": "ptr2e",
+      "systemVersion": "1.7.9"
+    }
+  }
+}
