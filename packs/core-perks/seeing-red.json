@@ -7,7 +7,7 @@
   "system": {
     "actions": [],
     "slug": "seeing-red",
-    "description": "<p>When you would gain @Affliction[enraged], the set duration increases by +3 Stacks.<br><br>Connection: Rage</p>",
+    "description": "<p>When you would gain @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy}, the set duration increases by +3 Stacks.<br><br>Connection: Rage</p>",
     "traits": [],
     "prerequisites": [
       "trait:berserker"
@@ -19,24 +19,21 @@
     },
     "nodes": [
       {
+        "x": 58,
+        "y": 38,
+        "hidden": false,
+        "type": "normal",
         "connected": [
           "frenzied-assault",
           "berserk",
           "brain-fog"
         ],
         "config": {
-          "alpha": null,
+          "texture": "systems/ptr2e/img/svg/fighting_icon.svg",
           "backgroundColor": null,
           "borderColor": null,
-          "borderWidth": null,
-          "texture": "systems/ptr2e/img/svg/fighting_icon.svg",
-          "tint": null,
-          "scale": null
+          "tint": null
         },
-        "hidden": false,
-        "type": "normal",
-        "x": 58,
-        "y": 38,
         "tier": null
       }
     ],
@@ -55,7 +52,8 @@
       ],
       "notes": ""
     },
-    "traitWebs": []
+    "traitWebs": [],
+    "regionEnabled": true
   },
   "effects": [
     {
@@ -67,42 +65,46 @@
         "changes": [
           {
             "type": "grant-item",
-            "key": "",
             "value": "Compendium.ptr2e.core-moves.Item.6OK8vhZYljL4X7cd",
-            "predicate": [],
+            "predicate": [
+              "item:perk:seeing-red"
+            ],
             "alterations": [
               {
+                "method": 5,
                 "property": "system.actions.0.free",
-                "value": "true",
-                "method": 5
+                "value": "true"
               }
             ],
             "onDeleteActions": {
               "grantee": "detach",
               "granter": "cascade"
             },
+            "phase": "initial",
+            "allowDuplicate": false,
+            "reevaluateOnUpdate": true,
+            "key": "",
+            "method": 2,
             "ignored": false,
-            "reevaluateOnUpdate": false,
             "inMemoryOnly": false,
-            "allowDuplicate": true,
             "track": false,
-            "replaceSelf": false,
-            "method": 2
+            "replaceSelf": false
           },
           {
             "type": "effect-alteration",
-            "key": "enraged-received",
+            "key": "frenzy-received",
             "alterations": [
               {
-                "property": "effects.0.duration.turns",
-                "value": 3,
-                "method": 2
+                "method": 2,
+                "property": "duration.turns",
+                "value": 3
               }
             ],
             "value": 0,
             "predicate": [],
-            "ignored": false,
-            "method": 2
+            "phase": "initial",
+            "method": 2,
+            "ignored": false
           }
         ],
         "slug": null,
@@ -116,7 +118,9 @@
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
@@ -127,14 +131,18 @@
       "_stats": {
         "compendiumSource": "Compendium.ptr2e.core-perks.Item.ZPI6ynhdFdYyxJUx.ActiveEffect.Mul9Bgd2zc3DTvj8",
         "duplicateSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
-        "systemVersion": "1.5.0.beta",
+        "systemVersion": "1.7.9",
         "createdTime": 1733496068419,
-        "modifiedTime": 1767566279631,
-        "lastModifiedBy": "mK35yvCqCgiTUvKf",
+        "modifiedTime": 1797893083280,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
         "exportSource": null
-      }
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "flags": {}
     }
   ]
 }

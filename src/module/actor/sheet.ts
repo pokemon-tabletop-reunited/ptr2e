@@ -1,4 +1,4 @@
-import { AbilityPTR2e, ConsumablePTR2e, ItemPTR2e, ItemSystemPTR, MovePTR2e, SpeciesPTR2e } from "@item";
+import { AbilityPTR2e, ConsumablePTR2e, ItemPTR2e, MovePTR2e, SpeciesPTR2e } from "@item";
 import ActorPTR2e from "./base.ts";
 import { createHTMLElement, htmlClosest, htmlQuery, htmlQueryAll, sluggify } from "@utils";
 import { Tab } from "@item/sheets/document.ts";
@@ -37,9 +37,39 @@ import { DexApp } from "@module/apps/dex.ts";
 import MoveSystem from "@item/data/move.ts";
 import { StatsEditor } from "./sheets/stats-editor.ts";
 
+type InventoryItem = ItemPTR2e<
+  GearSystem | WeaponSystem | ConsumableSystem | EquipmentSystem | ContainerSystem,
+  ActorPTR2e
+>;
+
+interface InventoryEntry {
+  item: InventoryItem;
+  depth: number;
+  isContainer: boolean;
+  hasContents: boolean;
+  hasContainerReference: boolean;
+  collapsed: boolean;
+  canTransferToBelt: boolean;
+  children: InventoryEntry[];
+}
+
+function isInventoryItem(item: { type: string }): item is InventoryItem {
+  return item instanceof ItemPTR2e && ["weapon", "equipment", "consumable", "gear", "container"].includes(item.type);
+}
+
+function hasHealingTrait(item: InventoryItem): boolean {
+  return item.system.traits.some((trait) => trait.slug === "healing");
+}
+
+function isDoctorsBag(item: InventoryItem): boolean {
+  return item.type === "container" && item.slug === "doctors-bag";
+}
+
 class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixin(
   ActorSheetV2Expanded
 ) {
+  #invalidContainerWarnings = new Set<string>();
+
   constructor(options: Partial<DocumentSheetConfigurationExpanded> = {}) {
     super(options);
 
@@ -71,7 +101,7 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
       {
         dropSelector: ".window-content",
         dragSelector:
-          "fieldset .item, fieldset .effect, fieldset .action, ul.items > li",
+          "fieldset .item, fieldset .effect, fieldset .action, ul.items > li, ul.contained-items > li",
       },
     ],
     actions: {
@@ -79,6 +109,77 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
         const itemId = htmlClosest(event.target, "[data-item-id]")?.dataset.itemId;
         const item = this.actor.items.get(itemId, { strict: true }) as ConsumablePTR2e;
         item.update({ "system.temporary": !item.system.temporary });
+      },
+      "toggle-container": async function (this: ActorSheetPTRV2, event: Event) {
+        const itemId = htmlClosest(event.target, "[data-item-id]")?.dataset.itemId;
+        const item = itemId ? this.actor.items.get(itemId) : undefined;
+        if (!item || item.type !== "container") {
+          ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.InvalidContainerTarget"));
+          return;
+        }
+
+        try {
+          await item.update({
+            "system.collapsed": !(item.system as ContainerSystem).collapsed,
+          });
+        } catch (error) {
+          console.error(`PTR2e | Failed to toggle the contents of "${item.name}".`, error);
+          ui.notifications.error(game.i18n.format("PTR2E.ActorSheet.Inventory.ActionFailed", {
+            action: game.i18n.localize("PTR2E.ActorSheet.Inventory.ToggleContents"),
+            name: item.name,
+          }));
+        }
+      },
+      "remove-from-container": async function (this: ActorSheetPTRV2, event: Event) {
+        const itemId = htmlClosest(event.target, "[data-item-id]")?.dataset.itemId;
+        const item = itemId ? this.actor.items.get(itemId) : undefined;
+        if (!item || !isInventoryItem(item)) {
+          ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ItemNotFound"));
+          return;
+        }
+        if (!item.system._source.container) {
+          ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.NotContained"));
+          return;
+        }
+
+        try {
+          await item.update({ "system.container": null });
+        } catch (error) {
+          console.error(`PTR2e | Failed to move "${item.name}" out of its container.`, error);
+          ui.notifications.error(game.i18n.format("PTR2E.ActorSheet.Inventory.ActionFailed", {
+            action: game.i18n.localize("PTR2E.ActorSheet.Inventory.MoveToInventory"),
+            name: item.name,
+          }));
+        }
+      },
+      "transfer-to-belt": async function (this: ActorSheetPTRV2, event: Event) {
+        const itemId = htmlClosest(event.target, "[data-item-id]")?.dataset.itemId;
+        const item = itemId ? this.actor.items.get(itemId) : undefined;
+        if (!item || !isInventoryItem(item)) {
+          ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ItemNotFound"));
+          return;
+        }
+
+        const container = item.system.container;
+        if (!container || !isDoctorsBag(container as InventoryItem) || !hasHealingTrait(item)) {
+          ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.NotEligibleForBelt"));
+          return;
+        }
+
+        try {
+          await item.update({
+            "system.container": null,
+            "system.equipped.carryType": "equipped",
+            "system.equipped.slot": "belt",
+            "system.equipped.handsHeld": null,
+          });
+        } catch (error) {
+          console.error(`PTR2e | Failed to transfer "${item.name}" from the Doctor's Bag to the Belt.`, error);
+          ui.notifications.error(game.i18n.format("PTR2E.ActorSheet.Inventory.ActionFailed", {
+            action: game.i18n.localize("PTR2E.ActorSheet.Inventory.TransferToBelt"),
+            name: item.name,
+          }));
+        }
       },
       "reset-ip": async function (this: ActorSheetPTRV2) {
         foundry.applications.api.DialogV2.confirm({
@@ -526,46 +627,106 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
     if (partId === "inventory") {
       const { inventory, ammoOptions } = (() => {
         const ammoOptions: Record<string, { label: string; value: string; selected: boolean }[]> = {};
-        const inventory: Record<string, ItemPTR2e<ItemSystemPTR, ActorPTR2e>[]> = {};
-        for (const item of this.actor.items) {
-          const physicalItems = [
-            "weapon",
-            "equipment",
-            "consumable",
-            "ammo",
-            "gear",
-            "container"
-          ];
-          for (const type of physicalItems) {
-            if (!inventory[type]) inventory[type] = [];
+        const inventory: Record<string, InventoryEntry[]> = {
+          weapon: [],
+          equipment: [],
+          consumable: [],
+          gear: [],
+          container: [],
+          ammo: [],
+        };
+        const physicalItems = this.actor.items.filter(isInventoryItem);
+        const physicalItemsById = new Map(physicalItems.map((item) => [item.id, item]));
+        const parentByItemId = new Map<string, string>();
+        const invalidItems = new Set<InventoryItem>();
+
+        for (const item of physicalItems) {
+          const parent = item.system.container;
+          if (!parent) {
+            if (item.system._source.container) invalidItems.add(item);
+            continue;
           }
-          function isTypeOfPhysicalItem(
-            item: Item
-          ): item is ItemPTR2e<
-            | GearSystem
-            | WeaponSystem
-            | ConsumableSystem
-            | EquipmentSystem
-            | ContainerSystem,
-            ActorPTR2e
-          > {
-            return physicalItems.includes(item.type);
+
+          if (
+            parent.type !== "container" ||
+            parent.parent?.uuid !== this.actor.uuid ||
+            !physicalItemsById.has(parent.id)
+          ) {
+            invalidItems.add(item);
+            continue;
           }
-          if (isTypeOfPhysicalItem(item)) {
-            if (item.type === "consumable" && item.system.consumableType === "ammo") {
-              inventory["ammo"].push(item);
-              continue;
+          parentByItemId.set(item.id, parent.id);
+        }
+
+        for (const item of physicalItems) {
+          const ancestors = new Set([item.id]);
+          let currentId = item.id;
+          while (parentByItemId.has(currentId)) {
+            const parentId = parentByItemId.get(currentId)!;
+            if (ancestors.has(parentId)) {
+              parentByItemId.delete(item.id);
+              invalidItems.add(item);
+              break;
             }
-            const category = item.type;
-            inventory[category].push(item);
+            ancestors.add(parentId);
+            currentId = parentId;
           }
         }
+
+        const childrenByContainerId = new Map<string, InventoryItem[]>();
+        for (const item of physicalItems) {
+          const parentId = parentByItemId.get(item.id);
+          if (!parentId) continue;
+          const children = childrenByContainerId.get(parentId) ?? [];
+          children.push(item);
+          children.sort((a, b) => a.sort - b.sort);
+          childrenByContainerId.set(parentId, children);
+        }
+
+        const createEntry = (
+          item: InventoryItem,
+          depth: number,
+          parent?: InventoryItem,
+        ): InventoryEntry => {
+          const children = childrenByContainerId.get(item.id) ?? [];
+          const isContainer = item.type === "container";
+          const collapsed = isContainer && Boolean((item.system as ContainerSystem).collapsed);
+          return {
+            item,
+            depth,
+            isContainer,
+            hasContents: children.length > 0,
+            hasContainerReference: !!item.system._source.container,
+            collapsed,
+            canTransferToBelt: !!parent && isDoctorsBag(parent) && hasHealingTrait(item),
+            children: collapsed ? [] : children.map((child) => createEntry(child, depth + 1, item)),
+          };
+        };
+
+        for (const item of physicalItems) {
+          if (parentByItemId.has(item.id)) continue;
+          const category = item.type === "consumable" && item.system.consumableType === "ammo"
+            ? "ammo"
+            : item.type;
+          inventory[category].push(createEntry(item, 0));
+        }
+
+        for (const item of invalidItems) {
+          if (this.#invalidContainerWarnings.has(item.uuid)) continue;
+          this.#invalidContainerWarnings.add(item.uuid);
+          console.warn(`PTR2e | "${item.name}" has an invalid container reference; showing it at the inventory root.`);
+          ui.notifications.warn(game.i18n.format("PTR2E.ActorSheet.Inventory.InvalidContainer", {
+            name: item.name,
+          }));
+        }
+
         for (const key of Object.keys(inventory)) {
           if (key !== "ammo") {
-            for (const item of inventory[key]) {
+            for (const entry of inventory[key]) {
+              const item = entry.item;
               if ('ammoType' in item.system && item.system.ammoType instanceof Set && item.system.ammoType.size > 0) {
                 const options = [];
-                for (const ammo of inventory["ammo"].filter(i => i.system.traits && (i as ConsumablePTR2e).system.equipped.carryType !== "dropped" && i.system.traits.some(t => (item.system.ammoType as Set<string>).has(t.slug)))) {
+                for (const ammo of physicalItems.filter(i => i.type === "consumable" && i.system.consumableType === "ammo" && i.system.equipped.carryType !== "dropped" && i.system.traits.some(t => (item.system.ammoType as Set<string>).has(t.slug)))) {
                   options.push({
                     label: `${ammo.name} (${ammo.system.quantity}/${ammo.system.stack || 1})`,
                     value: ammo.uuid,
@@ -576,7 +737,7 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
               }
             }
           }
-          inventory[key].sort((a, b) => a.sort - b.sort);
+          inventory[key].sort((a, b) => a.item.sort - b.item.sort);
         }
         return { inventory, ammoOptions };
       })();
@@ -1103,7 +1264,7 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
     event.dataTransfer!.setData("text/plain", JSON.stringify(dragData));
   }
 
-  override async _onDrop(event: DragEvent) {
+  override async _onDrop(event: DragEvent, _upstreamData?: { type: string }) {
     const data: {
       type: string;
       action?: {
@@ -1112,6 +1273,13 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
       };
       uuid?: string;
     } = foundry.applications.ux.TextEditor.getDragEventData(event);
+
+    if (htmlClosest(event.target, "li[data-container-id]")) {
+      if (Hooks.call("dropActorSheetData", this.actor, this, data) === false) return false;
+      if (data.type === "Item") return this._onDropItem(event, data);
+      ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.NotStorable"));
+      return false;
+    }
 
     if (data.uuid) {
       const item = await fu.fromUuid(data.uuid);
@@ -1147,6 +1315,82 @@ class ActorSheetPTRV2 extends foundry.applications.api.HandlebarsApplicationMixi
     if (!data.action?.slug) return super._onDrop(event, data);
     //@ts-expect-error - This is a custom method
     return void this._onDropAction(event, data);
+  }
+
+  override async _onDropItem(event: DragEvent, data: object) {
+    const target = htmlClosest(event.target, "li[data-container-id]");
+    if (!target) return super._onDropItem(event, data);
+    event.preventDefault();
+    if (!this.actor.isOwner) {
+      ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.NoPermission"));
+      return false;
+    }
+
+    const containerId = target.dataset.containerId;
+    const container = containerId ? this.actor.items.get(containerId) : undefined;
+    if (!container || container.type !== "container") {
+      ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.InvalidContainerTarget"));
+      return false;
+    }
+
+    try {
+      const source = await ItemPTR2e.fromDropData(data as DropCanvasData);
+      if (!source) {
+        ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ItemNotFound"));
+        return false;
+      }
+      if (!isInventoryItem(source)) {
+        ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.NotStorable"));
+        return false;
+      }
+      if (source.id === container.id) {
+        if (source.parent?.uuid === this.actor.uuid) {
+          ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.CannotContainSelf"));
+          return false;
+        }
+      }
+
+      const currentContainer = source.system.container;
+      if (currentContainer?.uuid === container.uuid) return false;
+
+      const sourceIsOwned = source.parent?.uuid === this.actor.uuid;
+      let ancestor: InventoryItem | null = container as InventoryItem;
+      const visited = new Set<string>();
+      while (ancestor) {
+        if (sourceIsOwned && ancestor.uuid === source.uuid) {
+          ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.CannotContainAncestor"));
+          return false;
+        }
+        if (visited.has(ancestor.id)) {
+          ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.InvalidContainerHierarchy"));
+          return false;
+        }
+        visited.add(ancestor.id);
+        ancestor = ancestor.system.container as InventoryItem | null;
+      }
+
+      if (isDoctorsBag(container as InventoryItem) && !hasHealingTrait(source)) {
+        ui.notifications.warn(game.i18n.localize("PTR2E.ActorSheet.Inventory.DoctorsBagOnlyHealing"));
+        return false;
+      }
+
+      if (source.parent?.uuid === this.actor.uuid) {
+        await source.update({
+          "system.container": container.uuid,
+          "system.equipped.carryType": "stowed",
+        });
+        return;
+      }
+
+      const itemData = source.toObject() as InventoryItem["_source"];
+      itemData.system._source.container = container.uuid;
+      itemData.system.equipped.carryType = "stowed";
+      return await this.actor.createEmbeddedDocuments("Item", [itemData]);
+    } catch (error) {
+      console.error("PTR2e | Failed to place an item in a container.", error);
+      ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ContainerDropFailed"));
+      return false;
+    }
   }
 
   _onDropAction(

@@ -71,6 +71,26 @@ describe("Compendium Pack Data", () => {
     expect(packs.length).toBeGreaterThan(0);
   });
 
+  test("Shielding Mist ability links to its projected Scene Region", () => {
+    const abilities = packs.find(({ pack }) => pack === "core-abilities");
+    const regions = packs.find(({ pack }) => pack === "core-scene-regions");
+    const ability = abilities?.entries.find(({ system }) => system?.slug === "shielding-mist");
+    const region = regions?.entries.find(({ system }) => system?.slug === "shielding-mist-aura");
+
+    expect(ability?.system.regionUuid).toBe(`Compendium.ptr2e.core-scene-regions.Item.${region?._id}`);
+    expect(ability?.system.regionEnabled).toBe(true);
+    expect(ability?.system.regionMode).toBe("projection");
+    expect(region?.system.region.shapes[0]).toMatchObject({ type: "circle", gridBased: true });
+    expect(region?.system.region.behaviors[0]).toMatchObject({
+      type: "applyActiveEffect",
+      system: {
+        affects: "ally",
+        predicate: ["target:trait:water"],
+        endCondition: "regionExit",
+      },
+    });
+  });
+
   test("All pack items and sub items should have _id properties set", () => {
     for (const pack of packs) {
       for (const entry of pack.entries) {

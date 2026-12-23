@@ -1,0 +1,74 @@
+<li class="item draggable inventory-item{{#if entry.isContainer}} container-drop-target{{/if}}" data-item-id="{{entry.item.id}}" {{#if entry.isContainer}}data-container-id="{{entry.item.id}}"{{/if}}>
+    <div class="inventory-item-row">
+        <div class="item-name item" data-uuid="{{entry.item.uuid}}" data-tooltip="{{entry.item.name}}" data-tooltip-direction="LEFT">
+            <div class="item-image">
+                <img src="{{entry.item.img}}" title="{{entry.item.name}}">
+            </div>
+            <div class="item-name rarity-{{entry.item.system.rarity}}">{{entry.item.name}}</div>
+        </div>
+        {{#if (and (isdefined entry.item.system.ammo) (gte entry.item.system.ammoType.size 1))}}
+        <div class="ammo">
+            <select class="ammo-select" data-id="{{entry.item.id}}">
+                <option value="">--</option>
+                {{#each (lookup @root.ammoOptions entry.item.id)}}
+                <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+            </select>
+        </div>
+        {{/if}}
+        {{#if (isdefined entry.item.system.quantity)}}
+        <div class="quantity">
+            <a class="decrease" data-action="decrease-quantity" data-tooltip-direction="UP" data-tooltip="[Click] Decrease by 1<br>[Shift-Click] Decrease by 5<br>[Control-Click] Decrease by 10" draggable="false">–</a>
+            <span>{{entry.item.system.quantity}}</span>
+            <a class="increase" data-action="increase-quantity" data-tooltip-direction="UP" data-tooltip="[Click] Increase by 1<br>[Shift-Click] Increase by 5<br>[Control-Click] Increase by 10" draggable="false" {{#if (isdefined entry.item.system.stack)}}{{#unless (lt entry.item.system.quantity entry.item.system.stack)}} disabled="disabled"{{/unless}}{{/if}}>+</a>
+        </div>
+        {{/if}}
+        <div class="item-controls">
+            {{#if (isdefined entry.item.system.temporary)}}
+            <a class="item-temporary{{#if entry.item.system.temporary}} active{{/if}}" data-tooltip="{{#if entry.item.system.temporary}}PTR2E.ActorSheet.Temporary.Active{{else}}PTR2E.ActorSheet.Temporary.Inactive{{/if}}" data-tooltip-direction="UP" data-action="toggle-temporary" draggable="false">
+                <i class="{{#if entry.item.system.temporary}}fa-duotone fa-fw fa-hourglass{{else}}fa-light fa-fw fa-hourglass{{/if}}"></i>
+            </a>
+            {{/if}}
+            {{#if entry.isContainer}}
+            <a data-action="toggle-container" data-tooltip="{{#if entry.collapsed}}PTR2E.ActorSheet.Inventory.ExpandContents{{else}}PTR2E.ActorSheet.Inventory.CollapseContents{{/if}}" data-tooltip-direction="UP" aria-expanded="{{#unless entry.collapsed}}true{{else}}false{{/unless}}" draggable="false">
+                <i class="fa-solid fa-fw {{#if entry.collapsed}}fa-chevron-right{{else}}fa-chevron-down{{/if}}"></i>
+            </a>
+            {{/if}}
+            {{#if entry.canTransferToBelt}}
+            <a data-action="transfer-to-belt" data-tooltip="PTR2E.ActorSheet.Inventory.TransferToBelt" data-tooltip-direction="UP" draggable="false">
+                <i class="fa-solid fa-fw fa-right-to-bracket"></i>
+            </a>
+            {{/if}}
+            {{#if entry.hasContainerReference}}
+            <a data-action="remove-from-container" data-tooltip="PTR2E.ActorSheet.Inventory.MoveToInventory" data-tooltip-direction="UP" draggable="false">
+                <i class="fa-solid fa-fw fa-box-open"></i>
+            </a>
+            {{/if}}
+            <a class="item-carry-type{{#if (eq entry.item.system.equipped.carryType "equipped")}} active{{/if}}" data-tooltip="PTR2E.ActorSheet.CarryType" data-tooltip-direction="UP" data-action="open-carry-type-menu" draggable="false">
+                {{~#if (and (eq entry.item.system.equipped.carryType "equipped") (eq entry.item.system.equipped.handsHeld 1))}}<span class="fa-stack fa-fw fa-2xs"><i class="fa-solid fa-hand-back-fist fa-stack-2x"></i><i class="fa-solid fa-1 fa-inverse fa-stack-1x"></i></span>
+                {{~else if (and (eq entry.item.system.equipped.carryType "equipped") (eq entry.item.system.equipped.handsHeld 2))}}<span class="fa-stack fa-fw fa-2xs"><i class="fa-solid fa-hand-back-fist fa-stack-2x"></i><i class="fa-solid fa-2 fa-inverse fa-stack-1x"></i></span>
+                {{~else if (and (eq entry.item.system.equipped.carryType "equipped") (eq entry.item.system.equipped.slot "worn"))}}<i class="fa-solid fa-tshirt fa-fw"></i>
+                {{~else if (and (eq entry.item.system.equipped.carryType "equipped") (eq entry.item.system.equipped.slot "accessory"))}}<i class="fa-solid fa-gem fa-fw"></i>
+                {{~else if (and (eq entry.item.system.equipped.carryType "equipped") (eq entry.item.system.equipped.slot "slotless"))}}<i class="fa-solid fa-gem fa-fw"></i>
+                {{~else if (eq entry.item.system.equipped.carryType "stowed")}}<i class="fa-solid fa-box fa-fw"></i>
+                {{~else if (eq entry.item.system.equipped.carryType "dropped")}}<i class="fa-solid fa-grip-lines fa-fw"></i>
+                {{~else}}<i class="fa-duotone fa-uniform-martial-arts"></i>{{/if~}}
+            </a>
+            <a data-action="edit-item" data-tooltip-direction="UP" data-tooltip="PTR2E.ActorSheet.Inventory.EditItem" draggable="false"><i class="fa-solid fa-fw fa-edit"></i></a>
+            <a data-action="delete-item" data-tooltip-direction="UP" data-tooltip="PTR2E.ActorSheet.Inventory.DeleteItem" draggable="false"><i class="fa-solid fa-fw fa-trash"></i></a>
+        </div>
+    </div>
+    {{#if entry.isContainer}}
+    {{#if entry.hasContents}}
+    {{#unless entry.collapsed}}
+    <ul class="contained-items">
+        {{#each entry.children}}
+        {{> actor-inventory-item entry=this}}
+        {{/each}}
+    </ul>
+    {{/unless}}
+    {{else}}
+    <div class="container-empty">{{localize "PTR2E.ActorSheet.Inventory.DropItemsHere"}}</div>
+    {{/if}}
+    {{/if}}
+</li>
