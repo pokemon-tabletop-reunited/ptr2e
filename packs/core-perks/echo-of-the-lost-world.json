@@ -7,28 +7,28 @@
     {
       "name": "Echo of the Lost World",
       "type": "passive",
-      "_id": "llRTqfS2bdiZrtkn",
-      "img": "systems/ptr2e/img/item-icons/helix%20fossil.webp",
+      "_id": "7pNL0gIfLar8qBYv",
+      "img": "systems/ptr2e/img/icons/effect_icon.webp",
       "system": {
         "changes": [
           {
             "type": "ephemeral-modifier",
             "key": "damaging-attack-damage-percentile",
-            "value": -10,
+            "value": -15,
             "predicate": [
               {
                 "not": "attack:type:rock"
               }
             ],
             "hideIfDisabled": true,
-            "label": "Non-Rock DMG Resistance",
+            "label": "Non-Rock Damage",
             "ignored": false,
             "method": 2
           },
           {
             "type": "ephemeral-effect",
             "key": "attack",
-            "value": "Compendium.ptr2e.core-effects.Item.CekJx2L2a3x60g1b",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.CekJx2L2a3x60g1b",
             "predicate": [
               {
                 "not": "attack:type:rock"
@@ -47,30 +47,20 @@
             "method": 2
           },
           {
-            "type": "flat-modifier",
-            "key": "damaging-attack-damage-percentile",
-            "value": 15,
-            "predicate": [
-              {
-                "not": "attack:type:rock"
-              }
-            ],
-            "label": "Non-Rock DMG Mod",
+            "type": "percentile-modifier",
+            "key": "damaging-attack-damage",
+            "value": 10,
+            "predicate": [],
+            "label": "Echo of the Lost World",
             "hideIfDisabled": true,
             "ignored": false,
             "method": 2
           },
           {
-            "type": "ephemeral-effect",
-            "key": "attack",
-            "value": "Compendium.ptr2e.core-effects.Item.dVXsQ55hDouadYkE",
-            "predicate": [
-              {
-                "not": "attack:type:rock"
-              }
-            ],
-            "affects": "self",
-            "alterations": [],
+            "type": "basic",
+            "key": "system.modifiers.effectChance",
+            "value": 5,
+            "predicate": [],
             "ignored": false,
             "method": 2
           }
@@ -86,25 +76,31 @@
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
-      "description": "<p>Effect: The user takes 10% less damage from non-@Trait[rock] Type Physical- and Special-Category Attacks, and increases their RES by 15% against effects from non-Rock Type Attacks. Additionally, the user's non-@Trait[rock] Type Attacks deal 15% more damage and have their Base Chances (if any) increased by 5%.</p>",
+      "description": "",
       "origin": null,
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
       "sort": 0,
       "_stats": {
-        "compendiumSource": "Item.UH0Z3GpQNhoyv5I4.ActiveEffect.WuyH1tytCFObtFsF",
-        "duplicateSource": null,
+        "compendiumSource": "Compendium.ptr2e.core-perks.Item.1BxjZlaOPUbxtWjZ.ActiveEffect.9WGX0aUkigLcvbjf",
+        "duplicateSource": "Item.QewUuhjwpxF2bzfp.ActiveEffect.zSuVYXSMXDBYkL5h",
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.361",
         "systemId": "ptr2e",
-        "systemVersion": "1.4.8.beta",
-        "createdTime": 1766506653333,
-        "modifiedTime": 1766506653333,
-        "lastModifiedBy": "tXAZ3QUgjuwX4gdV"
-      }
+        "systemVersion": "1.7.6.beta",
+        "createdTime": 1781131295603,
+        "modifiedTime": 1781131295603,
+        "lastModifiedBy": "dgye2I5sN06rQmNS"
+      },
+      "start": null,
+      "showIcon": 0,
+      "folder": null,
+      "flags": {}
     }
   ],
   "system": {
@@ -121,19 +117,19 @@
     },
     "actions": [],
     "slug": "echo-of-the-lost-world",
-    "description": "<p>Effect: The user takes 10% less damage from non-@Trait[rock] Type Physical- and Special-Category Attacks, and increases their RES by 15% against effects from non-Rock Type Attacks. Additionally, the user's non-@Trait[rock] Type Attacks deal 15% more damage and have their Base Chances (if any) increased by 5%.</p>",
+    "description": "<p>The user is a vestige of a long-forgotten time - when nature was more fierce and survival more uncertain. As such, the user is naturally hardier and stronger than initally expected.</p><p>The user may learn may learn two Moves from any of their Tutor Lists, up to their Grade.</p><p>The user takes 15% less damage from and has +15% RES against non-@Trait[rock] Type  Attacks. Additionally, the user's Attacks deal 10% more damage and have +5% Base Effect Chance.</p>",
     "traits": [],
     "prerequisites": [
       "trait:fossil",
       {
         "gte": [
           "{actor|level}",
-          20
+          30
         ]
       }
     ],
     "autoUnlock": [],
-    "cost": 2,
+    "cost": 4,
     "design": {
       "arena": "physical",
       "approach": "resilience",
@@ -149,7 +145,7 @@
         "type": "normal",
         "connected": [
           "root-2",
-          "cthonic-terror"
+          "chthonic-terror"
         ],
         "config": {
           "texture": null,
@@ -159,6 +155,7 @@
         },
         "tier": null
       }
-    ]
+    ],
+    "traitWebs": []
   }
 }
