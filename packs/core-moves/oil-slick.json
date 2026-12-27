@@ -17,7 +17,8 @@
         ],
         "range": {
           "target": "blast",
-          "unit": "m"
+          "unit": "m",
+          "distance": 10
         },
         "cost": {
           "activation": "complex",
@@ -27,11 +28,11 @@
           "poison"
         ],
         "category": "status",
-        "description": "<p>Effect: An oil spill is created in the [Blast] area for 5 rounds. Any creature that starts their Activation in, or enters the hazard gains @Affliction[slowed 2] and is covered in Oil. If a creature covered in Oil attempts to use a Fire-Type move, the attack fails and they and all adjacent creature lose 4 Ticks of HP. If a creature covered in Oil is hit by a Fire-type move, they and all they and all adjacent creature lose 4 Ticks of HP.</p>",
+        "description": "<p>Effect: The user creates an Oil Slick @Trait[hazard]. Creatures in the @Trait[hazard] area gain @Affliction[slowed], @UUID[Compendium.ptr2e.core-effects-new.NUba7VJbIYn7MpEh]{Powder} and @Affliction[unlucky].</p>",
         "predicate": []
       }
     ],
-    "grade": "A",
+    "grade": "B",
     "publication": {
       "source": "PTR 2e Core",
       "authors": [
