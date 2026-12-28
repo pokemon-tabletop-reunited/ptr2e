@@ -3,7 +3,69 @@
   "_id": "2OMZQntqHY5nZyke",
   "type": "perk",
   "img": "systems/ptr2e/img/svg/untyped_icon.svg",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Brain Fog",
+      "type": "passive",
+      "_id": "kOTEYyZCyzOfKTHd",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "changes": [
+          {
+            "type": "roll-option",
+            "value": "trait:social",
+            "predicate": [
+              "effect:frenzy"
+            ],
+            "domain": "immunities",
+            "toggleable": false,
+            "count": false,
+            "phase": "initial",
+            "key": "",
+            "method": 2,
+            "ignored": false,
+            "suboptions": [],
+            "state": true
+          }
+        ],
+        "slug": null,
+        "traits": [],
+        "removeAfterCombat": true,
+        "removeOnRecall": false,
+        "removeAfterAttacking": false,
+        "removeAfterAttacked": false,
+        "stacks": 0
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "ptr2e",
+        "systemVersion": "1.7.9",
+        "createdTime": 1797892427688,
+        "modifiedTime": 1797892671432,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "system": {
     "_migration": {
       "version": 0.111,
@@ -18,13 +80,13 @@
     },
     "actions": [],
     "slug": "brain-fog",
-    "description": "<p>When the user would gain @Affliction[enraged] due to the use of @UUID[Compendium.ptr2e.core-moves.Item.6OK8vhZYljL4X7cd]{Rage}, they may choose to alter the effect to instead gain +1 SPA Stage for 5 activations upon being hit, rather then +1 ATK Stage.</p>",
+    "description": "<p>The user gains immunity to @Trait[social] actions and effects while under the influence of @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy}.</p>",
     "traits": [],
     "prerequisites": [
       "trait:berserker"
     ],
     "autoUnlock": [],
-    "cost": 1,
+    "cost": 2,
     "design": {
       "arena": "mental",
       "approach": "power",
@@ -36,16 +98,24 @@
       {
         "x": 63,
         "y": 38,
+        "hidden": false,
+        "type": "normal",
         "connected": [
           "desperate-strike",
           "boiling-blood",
           "seeing-red"
         ],
-        "hidden": false,
-        "type": "normal",
+        "config": {
+          "texture": null,
+          "backgroundColor": null,
+          "borderColor": null,
+          "tint": null
+        },
         "tier": null
       }
-    ]
+    ],
+    "traitWebs": [],
+    "regionEnabled": true
   },
   "folder": "zrVtKATNxzLNxTUa"
 }

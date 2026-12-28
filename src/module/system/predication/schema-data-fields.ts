@@ -34,6 +34,28 @@ class PredicateField<
         super(new PredicateStatementField(), { label: "PTR2E.Effect.FIELDS.ChangePredicate.label", ...options });
     }
 
+    override _toInput(config: NonNullable<Parameters<foundry.data.fields.DataField["toInput"]>[0]>): HTMLElement {
+        const input = document.createElement("textarea");
+        input.name = config.name;
+        input.value = JSON.stringify(config.value ?? [], null, 2) ?? "[]";
+        input.rows = 4;
+        input.required = config.required ?? false;
+        input.disabled = config.disabled ?? false;
+        input.readOnly = config.readonly ?? false;
+        if (config.placeholder) input.placeholder = config.placeholder;
+        Object.assign(input.dataset, config.dataset);
+        input.dataset.dtype = "JSON";
+        return input;
+    }
+
+    protected override _cast(value: unknown): unknown {
+        if (typeof value !== "string") return super._cast(value);
+        if (!value.trim()) return [];
+        const parsed: unknown = JSON.parse(value);
+        if (!Array.isArray(parsed)) throw new Error("must be a JSON array of predicate statements");
+        return parsed;
+    }
+
     /** Construct a `Predicate` from the initialized `PredicateStatement[]` */
     override initialize(
         value: RawPredicate,

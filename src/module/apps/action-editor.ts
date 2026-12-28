@@ -54,7 +54,7 @@ export class ActionEditor<
     },
     actions: {
       toChat: function toChat<TDocument extends ItemPTR2e<ItemSystemsWithActions>>(this: ActionEditor<TDocument>) {
-        this.document.toChat();
+        this.action.toChat();
       },
       openItem: function openItem<TDocument extends ItemPTR2e<ItemSystemsWithActions>>(this: ActionEditor<TDocument>) {
         this.document.sheet.render(true);

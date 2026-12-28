@@ -50,42 +50,43 @@
     {
       "name": "Dragon Cheer",
       "type": "passive",
-      "_id": "Ea5z2W4QPwWu8M0b",
-      "img": "systems/ptr2e/img/icons/effect_icon.webp",
+      "_id": "OtuMfGof4kG5bkdg",
+      "img": "icons/svg/aura.svg",
       "system": {
         "changes": [
           {
             "type": "roll-effect",
-            "key": "dragon-cheer-attack",
             "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.CEdcrWbb1KDTNIKl",
+            "phase": "initial",
             "predicate": [
               {
                 "not": "target:trait:dragon"
               }
             ],
             "chance": 100,
+            "isFixedChance": false,
             "affects": "target",
-            "priority": null,
             "alterations": [],
             "dontMerge": false,
-            "phase": "initial",
-            "isFixedChance": false,
+            "key": "dragon-cheer-attack",
+            "label": "Dragon Cheer",
             "method": 2,
             "ignored": false
           },
           {
             "type": "roll-effect",
-            "key": "dragon-cheer-attack",
             "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.rvtuxXa3K37260Rb",
+            "phase": "initial",
             "predicate": [
               "target:trait:dragon"
             ],
             "chance": 100,
+            "isFixedChance": false,
             "affects": "target",
             "alterations": [],
             "dontMerge": false,
-            "phase": "initial",
-            "isFixedChance": false,
+            "key": "dragon-cheer-attack",
+            "label": "Dragon Cheer (Dragon)",
             "method": 2,
             "ignored": false
           }
@@ -93,39 +94,39 @@
         "slug": null,
         "traits": [],
         "removeAfterCombat": true,
-        "removeOnRecall": true,
-        "stacks": 0,
+        "removeOnRecall": false,
         "removeAfterAttacking": false,
-        "removeAfterAttacked": false
+        "removeAfterAttacked": false,
+        "stacks": 0
       },
       "disabled": false,
+      "start": null,
       "duration": {
+        "value": null,
         "units": "turns",
-        "value": 5,
         "expiry": "turnEnd",
         "expired": false
       },
-      "description": "<p>Temporary status condition to apply the effect of Dragon Cheer</p>",
+      "description": "",
       "origin": null,
       "tint": "#ffffff",
-      "transfer": false,
+      "transfer": true,
       "statuses": [],
+      "showIcon": 1,
+      "folder": null,
       "sort": 0,
       "flags": {},
       "_stats": {
-        "compendiumSource": "Actor.7Oya3WGVjs2Pgx2h.Item.lvapVW6S8cvvw0BW.ActiveEffect.Ea5z2W4QPwWu8M0b",
-        "duplicateSource": null,
-        "coreVersion": "14.360",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
-        "systemVersion": "1.7.2.beta",
-        "createdTime": 1717881627901,
-        "modifiedTime": 1776435750676,
+        "systemVersion": "1.7.6.beta",
+        "createdTime": 1796323342973,
+        "modifiedTime": 1796323342973,
         "lastModifiedBy": "dgye2I5sN06rQmNS",
+        "compendiumSource": null,
+        "duplicateSource": null,
         "exportSource": null
-      },
-      "start": null,
-      "showIcon": 1,
-      "folder": null
+      }
     }
   ]
 }

@@ -281,7 +281,7 @@ class ActionPTR2e extends foundry.abstract.DataModel {
   }
 
   toChat() {
-    return this.item.toChat();
+    return this.item.toChat(this.slug);
   }
 
   //@ts-expect-error - Details are unknown, this is correct.

@@ -17,6 +17,21 @@ class PerksComponent extends ActorComponent {
     }
 
     static attachListeners(htmlElement: HTMLElement, actor: ActorPTR2e) {
+        for (const element of htmlQueryAll(htmlElement, ".perks-display .item-controls .item-region-toggle")) {
+            element.addEventListener("click", async (event) => {
+                event.preventDefault();
+                const itemId = (event.currentTarget as HTMLElement).closest(".item")?.getAttribute("data-item-id");
+                const perk = itemId ? actor.items.get(itemId) as PerkPTR2e | undefined : undefined;
+                if (!perk?.system.regionUuid || perk.system.regionMode !== "projection") return;
+                try {
+                    await perk.update({ "system.regionEnabled": !perk.system.regionEnabled });
+                } catch (error) {
+                    console.error(`PTR2e | Failed to toggle the Scene Region for "${perk.name}".`, error);
+                    ui.notifications.error(`Failed to toggle the Scene Region for "${perk.name}". Check the console for details.`);
+                }
+            });
+        }
+
         for (const element of htmlQueryAll(htmlElement, ".perks-display .item-controls .item-to-chat")) {
             element.addEventListener("click", async (event) => {
                 const itemId = (

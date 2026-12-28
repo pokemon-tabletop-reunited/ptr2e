@@ -3,9 +3,24 @@ import { AttackMessageSystem, CaptureMessageSystem, ChatMessagePTR2e, DamageAppl
 import { PTRHook } from "./data.ts";
 import { DataInspector } from "@module/apps/data-inspector/data-inspector.ts";
 import { TargetSelectorPopup } from "@module/apps/target-selector/target-selector-popup.ts";
+import { beginRegionPlacement } from "@item/region-deployment.ts";
 
 export const ChatContext: PTRHook = {
   listen: () => {
+    Hooks.on("renderChatMessage", (_message, html) => {
+      for (const button of html.querySelectorAll<HTMLButtonElement>("[data-action='deploy-scene-region']")) {
+        button.addEventListener("click", async (event) => {
+          event.preventDefault();
+          const regionUuid = button.dataset.regionUuid;
+          if (!regionUuid) {
+            ui.notifications.error("This item has no linked Scene Region.");
+            return;
+          }
+          await beginRegionPlacement(regionUuid, button.dataset.deployerActorUuid);
+        });
+      }
+    });
+
     // Luck based rerolling
     //@ts-expect-error - This is valid typing
     Hooks.on("getChatMessageContextOptions", (chat: ChatLog, menuItems: ContextMenuEntry[]): void => {

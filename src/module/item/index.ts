@@ -17,6 +17,7 @@ type WeaponPTR2e<TParent extends ActorPTR2e | null = ActorPTR2e | null> = ItemPT
 type PTUItem = ItemPTR2e;
 type EffectPTR2e<TParent extends ActorPTR2e | null = ActorPTR2e | null> = ItemPTR2e<data.EffectSystemModel, TParent>;
 type SummonPTR2e<TParent extends ActorPTR2e | null = null> = ItemPTR2e<data.SummonSystemModel, TParent>;
+type RegionPTR2e<TParent extends ActorPTR2e | null = ActorPTR2e | null> = ItemPTR2e<data.RegionSystemModel, TParent>;
 
 export type {
     AbilityPTR2e,
@@ -32,6 +33,7 @@ export type {
     PTUItem,
     EffectPTR2e,
     SummonPTR2e,
+    RegionPTR2e,
 };
 
 export type ItemSystemPTR =
@@ -46,7 +48,8 @@ export type ItemSystemPTR =
     | data.SpeciesSystemModel
     | data.WeaponSystemModel
     | data.EffectSystemModel
-    | data.SummonSystemModel;
+    | data.SummonSystemModel
+    | data.RegionSystemModel;
 
 export type ItemSystemsWithActions =
     | data.AbilitySystemModel
@@ -75,7 +78,8 @@ export type ItemSourcePTR2e =
     | data.SpeciesSystemSource
     | data.WeaponSystemSource
     | data.EffectSystemSource
-    | data.SummonSystemSource;
+    | data.SummonSystemSource
+    | data.RegionSystemSource;
 
 // Document
 export * from "./document.ts";

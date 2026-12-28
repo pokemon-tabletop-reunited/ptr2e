@@ -10,6 +10,11 @@
                     <span class="name">{{perk.name}}</span>
                     <div class="item-controls">
                         <a class="item-control item-to-chat" data-tooltip="Send Perk to chat"><i class="fas fa-external-link-alt"></i></a>
+                        {{#if (and perk.system.regionUuid (eq perk.system.regionMode "projection"))}}
+                            <a class="item-control item-region-toggle" data-tooltip="{{#if perk.system.regionEnabled}}{{localize "PTR2E.Perk.regionProjection.disable"}}{{else}}{{localize "PTR2E.Perk.regionProjection.enable"}}{{/if}}" aria-label="{{#if perk.system.regionEnabled}}{{localize "PTR2E.Perk.regionProjection.disable"}}{{else}}{{localize "PTR2E.Perk.regionProjection.enable"}}{{/if}}">
+                                <i class="fas {{#if perk.system.regionEnabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+                            </a>
+                        {{/if}}
                         <a class="item-control item-edit" data-tooltip="Edit Perk"><i class="fas fa-edit"></i></a>
                         <a class="item-control item-delete" data-tooltip="Delete Perk"><i class="fas fa-trash"></i></a>
                     </div>

@@ -2,12 +2,18 @@
 import { ItemPTR2e } from "@item";
 import { BlueprintSystemModel } from "@item/data/index.ts";
 import { BlueprintSheetPTR2e } from "@item/sheets/index.ts";
+import { createSceneRegionFromItem } from "@item/region-deployment.ts";
 
 export const DropCanvasData = {
   listen() {
     Hooks.on("dropCanvasData", async (canvas, drop) => {
       if (drop.type === "Item") {
-        const item = await fu.fromUuid<ItemPTR2e>(drop.uuid);
+        const item = await ItemPTR2e.fromDropData(drop);
+        if (item?.type === "region") {
+          await createSceneRegionFromItem(item, canvas, { x: drop.x, y: drop.y });
+          return;
+        }
+
         if (["species", "ptr2e-digimon-expansion.digimonSpecies"].includes(item?.type ?? "")) {
           const folder = await (async () => {
             const folder = game.actors.folders.getName(game.scenes.current!.name);
