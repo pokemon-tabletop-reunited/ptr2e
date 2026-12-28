@@ -141,6 +141,20 @@
           },
           {
             "type": "percentile-modifier",
+            "key": "flinch-trait-attack-power",
+            "value": 10,
+            "predicate": [
+              "effect:affliction:enraged",
+              "item:ability:truant:active"
+            ],
+            "label": "Berserk (Flinch)",
+            "priority": null,
+            "ignored": false,
+            "hideIfDisabled": true,
+            "method": 2
+          },
+          {
+            "type": "percentile-modifier",
             "key": "dash-trait-attack-power",
             "value": 15,
             "predicate": [
@@ -202,7 +216,7 @@
             "label": "Berserk (Flinch)",
             "priority": null,
             "ignored": false,
-            "hideIfDisabled": false,
+            "hideIfDisabled": true,
             "method": 2
           },   
           {
