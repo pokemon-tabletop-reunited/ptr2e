@@ -24,7 +24,7 @@ export class AutomationTour extends PTRTour {
 
   protected override async _preStep(): Promise<void> {
     if (!this.item) {
-      this.item = (await fromUuid<EffectPTR2e>("Compendium.ptr2e.core-effects.Item.ZGwaMlzUwkSuCPyH"))!;
+      this.item = (await fromUuid<EffectPTR2e>("Compendium.ptr2e.core-effects-new.ActiveEffect.ZGwaMlzUwkSuCPyH"))!;
     }
 
     if (["effect-overview", "effect-details", "effect-changes-1", "effect-changes-2", "effect-changes-3"].includes(this.currentStep?.id ?? "")) {
