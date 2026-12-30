@@ -13,3 +13,4 @@ export { default as ItemSheetPTR2e } from "./base.ts";
 export { default as EffectSheetPTR2e } from "./effect.ts";
 export { default as BlueprintSheetPTR2e } from "./blueprint.ts";
 export { default as SummonSheetPTR2e } from "./summon.ts";
+export { default as RegionSheetPTR2e } from "./region.ts";

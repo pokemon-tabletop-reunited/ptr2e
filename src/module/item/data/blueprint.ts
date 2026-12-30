@@ -402,13 +402,15 @@ export default abstract class BlueprintSystem extends HasEmbed(HasMigrations(fou
         const evolution = getEvolution(species.system.evolutions as unknown as EvolutionData)
         if (!evolution?.uuid) return species;
 
-        const speciesData = ((await fu.fromUuid<ItemPTR2e<SpeciesSystem>>(evolution.uuid))?.toObject() as SpeciesPTR2e['_source'] & {
+        const evolutionSpecies = await fu.fromUuid<ItemPTR2e<SpeciesSystem>>(evolution.uuid)
+        const speciesData = evolutionSpecies?.toObject() as SpeciesPTR2e['_source'] & {
           system: SpeciesSystemModel['_source'];
-        } | undefined);
+        } | undefined;
         if (speciesData) {
           //@ts-expect-error - Ignore incomplete data
           speciesData._stats ??= {};
           speciesData._stats.compendiumSource = evolution.uuid;
+          speciesData.system.slug = evolutionSpecies!.slug;
         }
 
         return speciesData ?? species;
@@ -602,7 +604,7 @@ export default abstract class BlueprintSystem extends HasEmbed(HasMigrations(fou
 
       // Generate Perks
       const perkGenData = {
-        name: Handlebars.helpers.formatSlug(evolution.system.slug) || blueprint.name,
+        name: (evolution.system.slug ? Handlebars.helpers.formatSlug(evolution.system.slug) : evolution.name) || blueprint.name,
         img,
         type: evolution.system.traits?.includes("humanoid") ? "humanoid" : "pokemon",
         folder: options.folder?.id,

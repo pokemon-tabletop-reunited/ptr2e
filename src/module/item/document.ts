@@ -152,9 +152,35 @@ class ItemPTR2e<
     return 'actions' in this.system && (this.system.actions as Collection<ActionPTR2e>).size > 0;
   }
 
-  async toChat() {
+  async toChat(actionSlug?: string) {
+    const deployAction =
+      actionSlug && this.hasActions()
+        ? this.system.actions.get(actionSlug)
+        : null;
+    const regionUuid = (() => {
+      if (this.type === "move" && "regionUuid" in this.system && typeof this.system.regionUuid === "string") {
+        return this.system.regionUuid;
+      }
+      if (
+        (this.type === "perk" || this.type === "ability") &&
+        actionSlug &&
+        "regionMode" in this.system &&
+        this.system.regionMode === "deploy" &&
+        this.system.regionActionSlug === actionSlug &&
+        deployAction &&
+        deployAction.type !== "passive" &&
+        "regionUuid" in this.system &&
+        typeof this.system.regionUuid === "string"
+      ) {
+        return this.system.regionUuid;
+      }
+      return null;
+    })();
+    const regionButton = regionUuid
+      ? `<button type="button" data-action="deploy-scene-region" data-region-uuid="${Handlebars.escapeExpression(regionUuid)}"${this.actor?.uuid ? ` data-deployer-actor-uuid="${Handlebars.escapeExpression(this.actor.uuid)}"` : ""}>Deploy Scene Region</button>`
+      : "";
     return ChatMessage.create({
-      content: `<span>@Embed[${this.uuid} caption=false classes=no-tooltip]</span>`,
+      content: `<span>@Embed[${this.uuid} caption=false classes=no-tooltip]</span>${regionButton}`,
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
     });
   }
@@ -289,7 +315,11 @@ class ItemPTR2e<
 
     const outputItemSources = await processSources(sources as ItemSourcePTR2e[]);
 
-    return super.createDocuments<TDocument>(sources.concat(outputItemSources) as PreCreate<TDocument["_source"]>[], context);
+    // outputItemSources already contains the originals and any granted items.
+    return super.createDocuments<ItemPTR2e>(
+      outputItemSources as PreCreate<ItemPTR2e["_source"]>[],
+      context as DocumentModificationContext<ActorPTR2e | null>,
+    );
   }
 
   static override async createDialog<TDocument extends foundry.abstract.Document>(this: ConstructorOf<TDocument>, data?: Record<string, unknown>, context?: { parent?: TDocument["parent"]; pack?: Collection<TDocument> | null; types?: string[] } & Partial<FormApplicationOptions>): Promise<TDocument | null>;
@@ -348,8 +378,6 @@ class ItemPTR2e<
       const items = ids.flatMap(id => actor.items.get(id) ?? []) as ItemPTR2e<ItemSystemPTR, ActorPTR2e>[];
       const effects = context.pendingEffects ? [...context.pendingEffects] : [] as ActiveEffectPTR2e<ActorPTR2e | ItemPTR2e<ItemSystemPTR, ActorPTR2e>>[];
 
-      // TODO: Logic for container deletion
-
       // Run Change Model pre-delete callbacks
       for (const item of [...items]) {
         if (item.effects.size) {
@@ -374,6 +402,29 @@ class ItemPTR2e<
         }
       }
       ids = Array.from(new Set(items.map(i => i.id))).filter(id => actor.items.has(id));
+
+      const containersToDelete = new Set(
+        items.filter((item) => item.type === "container").map((item) => item.id)
+      );
+      if (containersToDelete.size) {
+        const updates: EmbeddedDocumentUpdateData[] = [];
+        for (const item of actor.items) {
+          if (ids.includes(item.id) || !("container" in item.system)) continue;
+          const container = item.system.container;
+          if (!(container instanceof ItemPTR2e) || !containersToDelete.has(container.id)) continue;
+          updates.push({ _id: item.id, "system.container": null });
+        }
+
+        if (updates.length) {
+          try {
+            await actor.updateEmbeddedDocuments("Item", updates);
+          } catch (error) {
+            console.error("PTR2e | Failed to release items from a deleted container.", error);
+            ui.notifications.error(game.i18n.localize("PTR2E.ActorSheet.Inventory.ContainerDeleteFailed"));
+            throw error;
+          }
+        }
+      }
     }
     return super.deleteDocuments(ids, context);
   }

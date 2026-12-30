@@ -27,7 +27,7 @@
         "types": [
           "normal"
         ],
-        "description": "<p>Effect: The user gains @Affliction[enraged 2]. While @Affliction[enraged] in this way, if the user is hit by a damaging attack, they gain +1 ATK Stage for 5 Activations.</p>",
+        "description": "<p>Effect: The user gains @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy}.</p>",
         "img": "systems/ptr2e/img/svg/normal_icon.svg",
         "predicate": []
       }
@@ -62,55 +62,33 @@
           {
             "type": "roll-effect",
             "key": "rage-attack",
-            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.enragedcondition",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.ziDJjN1fib2us61j",
             "predicate": [],
             "chance": 100,
             "affects": "self",
             "dontMerge": false,
-            "alterations": [
-              {
-                "property": "effects.0.duration.turns",
-                "value": 2,
-                "method": 5
-              },
-              {
-                "property": "effects.0.system.changes",
-                "value": {
-                  "type": "roll-effect",
-                  "key": "damaging-attack",
-                  "value": "Compendium.ptr2e.core-effects.Item.ZGwaMlzUwkSuCPyH",
-                  "predicate": [],
-                  "chance": 100,
-                  "affects": "defensive",
-                  "dontMerge": true
-                },
-                "method": 2
-              },
-              {
-                "property": "effects.0.system.changes",
-                "value": {
-                  "type": "roll-option",
-                  "domain": "all",
-                  "value": "enraged-from-rage"
-                },
-                "method": 2
-              }
-            ],
+            "alterations": [],
             "priority": null,
-            "ignored": false,
-            "method": 2
+            "phase": "initial",
+            "isFixedChance": false,
+            "method": 2,
+            "ignored": false
           }
         ],
         "slug": null,
         "traits": [],
         "removeAfterCombat": true,
         "removeOnRecall": false,
-        "stacks": 0
+        "stacks": 0,
+        "removeAfterAttacking": false,
+        "removeAfterAttacked": false
       },
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
       "description": "<p>Effect: The user gains @Affliction[enraged 2]. While @Affliction[enraged] in this way, if the user is hit by a damaging attack, they gain +1 ATK Stage for 5 Activations.</p>",
       "origin": null,
@@ -122,13 +100,17 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
-        "systemVersion": "1.1.2.beta",
-        "createdTime": null,
-        "modifiedTime": 1743334119623,
-        "lastModifiedBy": "tXAZ3QUgjuwX4gdV"
-      }
+        "systemVersion": "1.7.9",
+        "createdTime": 1797891773643,
+        "modifiedTime": 1797891782744,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+        "exportSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
     }
   ]
 }

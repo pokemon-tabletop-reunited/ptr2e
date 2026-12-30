@@ -12,7 +12,8 @@
         "traits": [],
         "range": {
           "target": "self",
-          "unit": "m"
+          "unit": "m",
+          "distance": 10
         },
         "cost": {
           "activation": "complex",
@@ -22,7 +23,7 @@
         "types": [
           "normal"
         ],
-        "description": "<p>Effect: The user raises their ATK and SPATK Stages by +1 for 5 Activations.<br><br>You may use this move as a Simple Action whilst @Affliction[enraged].</p>",
+        "description": "<p>Effect: The user raises their ATK and SPATK Stages by +1 for 5 Activations.<br><br>You may use this move as a Simple Action whilst @Affliction[enraged] or in @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy}.</p>",
         "img": "systems/ptr2e/img/svg/normal_icon.svg",
         "predicate": []
       }
@@ -61,7 +62,9 @@
             "ignored": false,
             "alterations": [],
             "dontMerge": false,
-            "method": 2
+            "method": 2,
+            "phase": "initial",
+            "isFixedChance": false
           },
           {
             "type": "roll-effect",
@@ -74,19 +77,25 @@
             "ignored": false,
             "alterations": [],
             "dontMerge": false,
-            "method": 2
+            "method": 2,
+            "phase": "initial",
+            "isFixedChance": false
           }
         ],
         "slug": null,
         "traits": [],
         "removeAfterCombat": true,
         "removeOnRecall": false,
-        "stacks": 0
+        "stacks": 0,
+        "removeAfterAttacking": false,
+        "removeAfterAttacked": false
       },
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
@@ -98,13 +107,17 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
         "systemVersion": "0.10.0-alpha.5.1.2",
         "createdTime": 1736895376183,
         "modifiedTime": 1736895461753,
-        "lastModifiedBy": "mK35yvCqCgiTUvKf"
-      }
+        "lastModifiedBy": "mK35yvCqCgiTUvKf",
+        "exportSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
     }
   ]
 }

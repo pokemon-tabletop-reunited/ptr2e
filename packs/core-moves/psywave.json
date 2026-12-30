@@ -20,27 +20,86 @@
           "powerPoints": 1
         },
         "category": "special",
-        "power": null,
         "accuracy": 100,
         "types": [
           "psychic"
         ],
         "description": "<p>Effect: This attack deals variable damage, influenced by the user's level.</p><blockquote><p>Damage Formula: Damage = UserLevel x (5d100+100) / 200</p></blockquote>",
-        "contestType": "",
-        "contestEffect": "",
-        "free": false,
-        "slot": null
+        "slot": 5,
+        "img": "icons/svg/explosion.svg",
+        "predicate": []
       }
     ],
-    "container": null,
     "grade": "E",
     "publication": {
       "source": "PTR 2e Core",
       "authors": [
         "PTR 2e Team"
-      ]
+      ],
+      "notes": ""
+    },
+    "traits": [],
+    "_migration": {
+      "version": null,
+      "previous": null
     }
   },
   "_id": "BdGUwtBGMCNRRl2a",
-  "effects": []
+  "effects": [
+    {
+      "name": "Psywave",
+      "type": "passive",
+      "_id": "PS8WAAdivhw5n7Pz",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "changes": [
+          {
+            "type": "flat-modifier",
+            "value": "max(1,floor(@actor.system.advancement.level/200*ceil(100*(1+random()+random()+random()+random()+random()))))",
+            "phase": "initial",
+            "predicate": [],
+            "key": "psywave-attack-damage-flat",
+            "method": 2,
+            "ignored": false,
+            "hideIfDisabled": false
+          }
+        ],
+        "slug": null,
+        "traits": [],
+        "removeAfterCombat": true,
+        "removeOnRecall": false,
+        "removeAfterAttacking": false,
+        "removeAfterAttacked": false,
+        "stacks": 0
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "turns",
+        "expiry": "turnEnd",
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "ptr2e",
+        "systemVersion": "1.7.10",
+        "createdTime": 1798495608389,
+        "modifiedTime": 1798495608389,
+        "lastModifiedBy": "VlPcTJR9xPdZQtaO",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
 }

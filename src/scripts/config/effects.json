@@ -15,7 +15,10 @@
         }
       ],
       "removeOnRecall": false,
-      "removeAfterCombat": false
+      "removeAfterCombat": false,
+      "traits": [
+        "pseudo-affliction"
+      ]
     },
     "flags": {
       "core": {
@@ -37,9 +40,13 @@
       "changes": [
         {
           "type": "basic",
-          "key": "system.attributes.atk.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.atkMultiplier",
+          "value": "-@actor.system.modifiers.atkMultiplier/2",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 90,
+          "ignored": false
         }
       ],
       "priority": 30,
@@ -69,9 +76,13 @@
       "changes": [
         {
           "type": "basic",
-          "key": "system.attributes.spa.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.spaMultiplier",
+          "value": "-@actor.system.modifiers.spaMultiplier/2",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 90,
+          "ignored": false
         }
       ],
       "priority": 30,
@@ -96,9 +107,13 @@
       "changes": [
         {
           "type": "basic",
-          "key": "system.attributes.spa.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.spaMultiplier",
+          "value": "-@actor.system.modifiers.spaMultiplier/2",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 90,
+          "ignored": false
         }
       ],
       "priority": 30,
@@ -129,11 +144,12 @@
       "changes": [
         {
           "type": "basic",
-          "key": "system.attributes.spe.value",
-          "value": 0.5,
+          "key": "system.modifiers.speMultiplier",
+          "value": "-@actor.system.modifiers.speMultiplier/2",
+          "phase": "initial",
           "predicate": [],
-          "method": 1,
-          "priority": null,
+          "method": 2,
+          "priority": 90,
           "ignored": false
         },
         {
@@ -142,9 +158,9 @@
         },
         {
           "type": "roll-effect",
-          "label": "Paralysis Tased Check",
+          "label": "Tased Chance",
           "key": "attack",
-          "value": "Compendium.ptr2e.core-effects.Item.tasedconditiitem",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.tasedconditiitem",
           "chance": 25,
           "affects": "self",
           "alterations": [
@@ -183,13 +199,17 @@
         {
           "type": "percentile-modifier",
           "key": "attack-power",
-          "value": -33.33
+          "value": -25
         },
         {
           "type": "basic",
-          "key": "system.attributes.spd.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.spdMultiplier",
+          "value": "-@actor.system.modifiers.spdMultiplier/2",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 90,
+          "ignored": false
         }
       ],
       "formula": null,
@@ -220,7 +240,16 @@
         {
           "type": "percentile-modifier",
           "key": "damaging-attack-power",
-          "value": -50,
+          "value": -33.33,
+          "predicate": [],
+          "method": 2,
+          "ignored": false,
+          "hideIfDisabled": false
+        },
+        {
+          "type": "percentile-modifier",
+          "key": "attack-accuracy",
+          "value": -25,
           "predicate": [],
           "method": 2,
           "ignored": false,
@@ -228,35 +257,13 @@
         },
         {
           "type": "basic",
-          "key": "system.attributes.spd.stage",
-          "value": -1,
+          "key": "system.modifiers.spdMultiplier",
+          "value": "-@actor.system.modifiers.spdMultiplier/2",
+          "phase": "initial",
           "predicate": [],
           "method": 2,
+          "priority": 90,
           "ignored": false
-        },
-        {
-          "type": "grant-effect",
-          "value": "slowed",
-          "key": "",
-          "predicate": [],
-          "alterations": [
-            {
-              "method": 5,
-              "property": "duration.turns",
-              "value": 10
-            }
-          ],
-          "onDeleteActions": {
-            "grantee": "detach",
-            "granter": "cascade"
-          },
-          "method": 2,
-          "ignored": false,
-          "reevaluateOnUpdate": false,
-          "inMemoryOnly": false,
-          "allowDuplicate": true,
-          "track": false,
-          "replaceSelf": false
         }
       ],
       "priority": 30,
@@ -291,25 +298,49 @@
     "system": {
       "changes": [
         {
-          "type": "basic",
-          "key": "system.battleStats.evasion.stage",
-          "value": -1,
-          "method": 2
-        },
-        {
-          "type": "basic",
-          "key": "system.attributes.spe.value",
-          "value": 1.5,
+          "type": "ephemeral-modifier",
+          "key": "attack-accuracy-percentile",
+          "value": 30,
           "predicate": [],
-          "method": 1,
-          "priority": null,
-          "ignored": false
+          "method": 2,
+          "ignored": false,
+          "hideIfDisabled": false
+        },
+        {
+          "type": "ephemeral-modifier",
+          "key": "action-accuracy-percentile",
+          "value": 30,
+          "predicate": [],
+          "method": 2,
+          "ignored": false,
+          "hideIfDisabled": false
+        },
+        {
+          "type": "ephemeral-modifier",
+          "key": "attack-damage-percentile",
+          "value": -33,
+          "predicate": [],
+          "method": 2,
+          "ignored": false,
+          "hideIfDisabled": false
         },
         {
           "type": "basic",
-          "key": "system.attributes.spe.stage",
-          "value": 1,
+          "key": "system.modifiers.effectResistance",
+          "value": 33,
+          "predicate": [],
+          "ignored": false,
           "method": 2
+        },
+        {
+          "type": "basic",
+          "key": "system.modifiers.speMultiplier",
+          "value": "@actor.system.modifiers.speMultiplier*0.6",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 94,
+          "ignored": false
         }
       ],
       "formula": null,
@@ -338,9 +369,13 @@
       "changes": [
         {
           "type": "basic",
-          "key": "system.attributes.def.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.defMultiplier",
+          "value": "-@actor.system.modifiers.defMultiplier/2",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 90,
+          "ignored": false
         }
       ],
       "priority": 30,
@@ -366,7 +401,7 @@
         {
           "type": "roll-effect",
           "key": "attack",
-          "value": "Compendium.ptr2e.core-effects.Item.desynccondititem",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.desynccondititem",
           "predicate": [],
           "chance": 100,
           "isFixedChance": true,
@@ -402,7 +437,7 @@
         {
           "type": "roll-effect",
           "key": "damaging-attack",
-          "value": "Compendium.ptr2e.core-effects.Item.4DlXFTVooz07YcDm",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.4DlXFTVooz07YcDm",
           "predicate": [],
           "chance": 100,
           "isFixedChance": true,
@@ -414,7 +449,7 @@
         },
         {
           "type": "roll-effect",
-          "label": "Splinter Bleed Check",
+          "label": "Bleed Chance",
           "key": "attack",
           "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.bleedcondition00",
           "chance": 15,
@@ -450,7 +485,16 @@
       "value": 5
     },
     "system": {
-      "changes": [],
+      "changes": [
+        {
+          "type": "basic",
+          "key": "system.modifiers.movementMultiplier",
+          "value": -0.5,
+          "predicate": [],
+          "ignored": false,
+          "method": 2
+        }
+      ],
       "formula": null,
       "type": null,
       "removeOnRecall": false,
@@ -527,6 +571,40 @@
     "description": "PTR2E.Effect.Statuses.Descriptions.hindered"
   },
   {
+    "id": "stricken",
+    "name": "PTR2E.Effect.Statuses.Labels.stricken",
+    "img": "icons/svg/biohazard.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 3
+    },
+    "system": {
+      "changes": [
+        {
+          "type": "basic",
+          "key": "system.modifiers.vulnerabilityMultiplier",
+          "value": "0.2*@actor.system.modifiers.vulnerabilityMultiplier",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 90,
+          "ignored": false
+        }
+      ],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction",
+        "control"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.stricken"
+  },
+  {
     "id": "stunted",
     "name": "PTR2E.Effect.Statuses.Labels.stunted",
     "img": "icons/svg/paralysis.svg",
@@ -539,53 +617,53 @@
     "system": {
       "changes": [
         {
-  "type": "effect-alteration",
-  "value": 0,
-  "method": 3,
-  "phase": "initial",
-  "predicate": [],
-  "key": "hp-tick-effect-received",
-  "alterations": [
-    {
-      "method": 3,
-      "property": "system.changes.0.value",
-      "value": 0
-    }
-  ],
-  "ignored": false
-  },
-    {
-  "type": "effect-alteration",
-  "value": 0,
-  "method": 3,
-  "phase": "initial",
-  "predicate": [],
-  "key": "pp-tick-effect-received",
-  "alterations": [
-    {
-      "method": 3,
-      "property": "system.changes.0.value",
-      "value": 0
-    }
-  ],
-  "ignored": false
-},
-{
-  "type": "effect-alteration",
-  "value": 0,
-  "method": 3,
-  "phase": "initial",
-  "predicate": [],
-  "key": "shield-tick-effect-received",
-  "alterations": [
-    {
-      "method": 3,
-      "property": "system.changes.0.value",
-      "value": 0
-    }
-  ],
-  "ignored": false
-}
+          "type": "effect-alteration",
+          "value": 0,
+          "method": 3,
+          "phase": "initial",
+          "predicate": [],
+          "key": "hp-tick-effect-received",
+          "alterations": [
+            {
+              "method": 3,
+              "property": "system.changes.0.value",
+              "value": 0
+            }
+          ],
+          "ignored": false
+        },
+        {
+          "type": "effect-alteration",
+          "value": 0,
+          "method": 3,
+          "phase": "initial",
+          "predicate": [],
+          "key": "pp-tick-effect-received",
+          "alterations": [
+            {
+              "method": 3,
+              "property": "system.changes.0.value",
+              "value": 0
+            }
+          ],
+          "ignored": false
+        },
+        {
+          "type": "effect-alteration",
+          "value": 0,
+          "method": 3,
+          "phase": "initial",
+          "predicate": [],
+          "key": "shield-tick-effect-received",
+          "alterations": [
+            {
+              "method": 3,
+              "property": "system.changes.0.value",
+              "value": 0
+            }
+          ],
+          "ignored": false
+        }
       ],
       "formula": null,
       "type": null,
@@ -660,23 +738,12 @@
           }
         },
         {
-          "type": "grant-item",
-          "key": "",
-          "value": "Compendium.ptr2e.core-moves.Item.3RvYsD6CXrWCW0YS",
+          "type": "basic",
+          "key": "system.modifiers.movement",
+          "value": 4,
           "predicate": [],
-          "replaceSelf": true,
-          "allowDuplicate": false,
-          "method": 2,
-          "priority": null,
           "ignored": false,
-          "reevaluateOnUpdate": false,
-          "inMemoryOnly": false,
-          "alterations": [],
-          "track": false,
-          "onDeleteActions": {
-            "grantee": "detach",
-            "granter": "cascade"
-          }
+          "method": 2
         },
         {
           "type": "ephemeral-modifier",
@@ -715,9 +782,9 @@
               "value": 30
             }
           ],
-  "method": 2,
-  "ignored": false
-}
+          "method": 2,
+          "ignored": false
+        }
       ],
       "traits": [
         "minor-affliction",
@@ -749,7 +816,7 @@
         {
           "type": "basic",
           "key": "system.modifiers.effectHitRate",
-          "value": "10-20*@effect.system.stacks",
+          "value": "15-25*@effect.system.stacks",
           "predicate": [],
           "label": "Weary (EHR)",
           "method": 2,
@@ -760,7 +827,7 @@
         {
           "type": "basic",
           "key": "system.modifiers.effectResistance",
-          "value": "10-15*@effect.system.stacks",
+          "value": "15-20*@effect.system.stacks",
           "predicate": [],
           "label": "Weary (RES)",
           "method": 2,
@@ -770,7 +837,7 @@
         }
       ],
       "traits": [
-        "minor-affliction"
+        "pseudo-affliction"
       ],
       "stacks": 1,
       "removeAfterCombat": false
@@ -1242,6 +1309,29 @@
     "description": "PTR2E.Effect.Statuses.Descriptions.destined"
   },
   {
+    "id": "disguised",
+    "name": "PTR2E.Effect.Statuses.Labels.disguised",
+    "img": "icons/svg/mystery-man.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 5
+    },
+    "system": {
+      "changes": [],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction",
+        "control"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.disguised"
+  },
+  {
     "id": "braced",
     "name": "PTR2E.Effect.Statuses.Labels.braced",
     "img": "icons/svg/shield.svg",
@@ -1250,32 +1340,39 @@
       "changes": [
         {
           "type": "basic",
-          "key": "system.attributes.def.stage",
-          "value": 2,
-          "method": 2
+          "key": "system.modifiers.defMultiplier",
+          "value": "@actor.system.modifiers.defMultiplier",
+          "method": 2,
+          "priority": 89
         },
         {
           "type": "basic",
-          "key": "system.attributes.spd.stage",
-          "value": 2,
-          "method": 2
+          "key": "system.modifiers.spdMultiplier",
+          "value": "@actor.system.modifiers.spdMultiplier",
+          "method": 2,
+          "priority": 89
         },
         {
           "type": "basic",
-          "key": "system.attributes.atk.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.atkMultiplier",
+          "value": "-@actor.system.modifiers.atkMultiplier/2",
+          "method": 2,
+          "priority": 89
         },
         {
           "type": "basic",
-          "key": "system.attributes.spa.stage",
-          "value": -1,
-          "method": 2
+          "key": "system.modifiers.spaMultiplier",
+          "value": "-@actor.system.modifiers.spaMultiplier/2",
+          "method": 2,
+          "priority": 89
         },
         {
-          "type": "roll-option",
-          "key": "immunity",
-          "value": "crit"
+          "type": "ephemeral-modifier",
+          "key": "attack-crit-stage",
+          "value": -2,
+          "label": "Braced (Crit)",
+          "method": 2,
+          "predicate": []
         }
       ],
       "removeOnRecall": true,
@@ -1284,6 +1381,67 @@
       ]
     },
     "description": "PTR2E.Effect.Statuses.Descriptions.braced"
+  },
+  {
+    "id": "protected",
+    "name": "PTR2E.Effect.Statuses.Labels.protected",
+    "img": "icons/svg/castle.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 2
+    },
+    "system": {
+      "changes": [
+      {
+        "type": "ephemeral-modifier",
+        "key": "damaging-attack-damage-percentile",
+        "label": "Protected (Dam)",
+        "value": -100000,
+        "predicate": [
+          {
+            "not": "origin:ally"
+          }
+        ],
+        "ignored": false,
+        "hideIfDisabled": false,
+        "method": 2
+      },
+      {
+        "type": "ephemeral-effect",
+        "key": "attack",
+        "value": "Compendium.ptr2e.core-effects.Item.CekJx2L2a3x60g1b",
+        "predicate": [
+          {
+            "not": "origin:ally"
+          }
+        ],
+        "label": "Protected (RES)",
+        "affects": "defensive",
+        "alterations": [
+          {
+            "property": "system.changes.0.value",
+            "value": 10000,
+            "method": 5
+          }
+        ],
+        "ignored": false,
+        "method": 2
+      }
+    ],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": true,
+      "removeAfterCombat": true,
+      "removeAfterAttacking": true,
+      "removeAfterAttacked": false,
+      "traits": [
+        "minor-affliction",
+        "shield"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.protected"
   },
   {
     "id": "duel",
@@ -1314,15 +1472,31 @@
         },
         {
           "type": "percentile-modifier",
-          "key": "all-damage",
+          "key": "attack-damage",
           "label": "Duel - non-Duel Partner",
-          "value": -33.33,
+          "value": -40,
           "predicate": [
             {
-              "not": "target:mark:duel"
-            },
+              "nand":
+              [
+                "target:mark:duel",
+                "origin:mark:duel"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ephemeral-modifier",
+          "key": "attack-damage-percentile",
+          "label": "Duel - non-Duel Partner",
+          "value": -40,
+          "predicate": [
             {
-              "not": "origin:mark:duel"
+              "nand":
+              [
+                "target:mark:duel",
+                "origin:mark:duel"
+              ]
             }
           ]
         },
@@ -1343,6 +1517,30 @@
     "description": "PTR2E.Effect.Statuses.Descriptions.duel"
   },
   {
+    "id": "puppet",
+    "name": "PTR2E.Effect.Statuses.Labels.puppet",
+    "img": "icons/magic/control/control-influence-puppet.webp",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 3
+    },
+    "system": {
+      "changes": [],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction",
+        "control",
+        "attention"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.puppet"
+  },
+  {
     "id": "curled",
     "name": "PTR2E.Effect.Statuses.Labels.curled",
     "img": "icons/svg/mole.svg",
@@ -1355,10 +1553,24 @@
     "system": {
       "changes": [
         {
-          "type": "basic",
-          "key": "system.attributes.def.stage",
-          "value": 1,
-          "method": 2
+          "type": "ephemeral-modifier",
+          "key": "physical-attack-damage-percentile",
+          "value": -30,
+          "predicate": [],
+          "method": 2,
+          "priority": null,
+          "ignored": false,
+          "hideIfDisabled": false
+        },
+        {
+          "type": "ephemeral-modifier",
+          "key": "special-attack-damage-percentile",
+          "value": -10,
+          "predicate": [],
+          "method": 2,
+          "priority": null,
+          "ignored": false,
+          "hideIfDisabled": false
         },
         {
           "type": "percentile-modifier",
@@ -1375,6 +1587,116 @@
       ]
     },
     "description": "PTR2E.Effect.Statuses.Descriptions.curled"
+  },
+  {
+    "id": "harden",
+    "name": "PTR2E.Effect.Statuses.Labels.harden",
+    "img": "icons/svg/tower.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 5
+    },
+    "system": {
+      "changes": [
+        {
+          "type": "percentile-modifier",
+          "key": "contact-attack-power",
+          "value": 30,
+          "predicate": [],
+          "label": "Harden (Power)",
+          "priority": null,
+          "ignored": false,
+          "hideIfDisabled": false,
+          "method": 2
+        },
+        {
+          "type": "stage-modifier",
+          "key": "dash-trait-attack-crit",
+          "value": 1,
+          "label": "Harden (Dash Crit)",
+          "predicate": [],
+          "ignored": false,
+          "hideIfDisabled": false,
+          "method": 2
+        },
+        {
+          "type": "ephemeral-effect",
+          "key": "contact-trait-attack",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.CekJx2L2a3x60g1b",
+          "predicate": [],
+          "affects": "defensive",
+          "alterations": [],
+          "phase": "initial",
+          "method": 2,
+          "ignored": false
+        }
+      ],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.harden"
+  },
+  {
+    "id": "sharpen",
+    "name": "PTR2E.Effect.Statuses.Labels.sharpen",
+    "img": "icons/svg/sword.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 5
+    },
+    "system": {
+      "changes": [
+        {
+          "type": "alter-attack",
+          "value": "sharp",
+          "phase": "initial",
+          "predicate": [],
+          "key": "contact-trait-attack",
+          "property": "traits",
+          "definition": [],
+          "method": 2,
+          "ignored": false
+        },
+        {
+          "type": "stage-modifier",
+          "key": "sharp-trait-attack-crit",
+          "value": 1,
+          "label": "Sharpen (Crit)",
+          "predicate": [],
+          "ignored": false,
+          "hideIfDisabled": false,
+          "method": 2
+        },
+        {
+          "type": "ephemeral-effect",
+          "key": "sharp-trait-attack",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.auJlcV40ua09ITga",
+          "predicate": [],
+          "affects": "self",
+          "alterations": [],
+          "phase": "initial",
+          "method": 2,
+          "ignored": false
+        }
+      ],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.sharpen"
   },
   {
     "id": "chanted",
@@ -1548,6 +1870,50 @@
     "description": "PTR2E.Effect.Statuses.Descriptions.true-sight"
   },
   {
+    "id": "gagged",
+    "name": "PTR2E.Effect.Statuses.Labels.gagged",
+    "img": "icons/svg/silenced.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 5
+    },
+    "system": {
+      "changes": [],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.gagged"
+  },
+  {
+    "id": "muzzled",
+    "name": "PTR2E.Effect.Statuses.Labels.muzzled",
+    "img": "icons/svg/silenced.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 5
+    },
+    "system": {
+      "changes": [],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.muzzled"
+  },
+  {
     "id": "marked",
     "name": "PTR2E.Effect.Statuses.Labels.marked",
     "img": "icons/svg/target.svg",
@@ -1677,8 +2043,10 @@
           "type": "ephemeral-modifier",
           "key": "attack-accuracy-flat",
           "value": -40,
-          "predicate": [],
-          "label": "Attacking a Transient creature.",
+          "predicate": [
+            {"not": "effect:affliction:transient"}
+          ],
+          "label": "Transient (Accuracy)",
           "method": 2,
           "priority": null,
           "ignored": false,
@@ -1688,8 +2056,10 @@
           "type": "ephemeral-modifier",
           "key": "attack-damage-percentile",
           "value": -75,
-          "predicate": [],
-          "label": "Attacking a Transient creature.",
+          "predicate": [
+            {"not": "effect:affliction:transient"}
+          ],
+          "label": "Transient (Damage)",
           "method": 2,
           "priority": null,
           "ignored": false,
@@ -1699,10 +2069,50 @@
           "type": "percentile-modifier",
           "key": "attack-damage",
           "value": -75,
-          "predicate": [],
-          "label": "Attacking a non-Transient creature.",
+          "predicate": [
+            {"not": "target:effect:affliction:transient"}
+          ],
+          "label": "Transient (Damage)",
           "method": 2,
           "priority": null,
+          "ignored": false
+        },
+        {
+          "type": "ephemeral-effect",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.auJlcV40ua09ITga",
+          "phase": "initial",
+          "predicate": [
+            {"not": "target:effect:affliction:transient"}
+          ],
+          "affects": "self",
+          "alterations": [
+            {
+              "method": 5,
+              "property": "system.changes.0.value",
+              "value": -75
+            }
+          ],
+          "key": "attack",
+          "method": 2,
+          "ignored": false
+        },
+        {
+          "type": "ephemeral-effect",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.auJlcV40ua09ITga",
+          "phase": "initial",
+          "predicate": [
+            {"not": "effect:affliction:transient"}
+          ],
+          "affects": "origin",
+          "alterations": [
+            {
+              "method": 5,
+              "property": "system.changes.0.value",
+              "value": -75
+            }
+          ],
+          "key": "attack",
+          "method": 2,
           "ignored": false
         }
       ],
@@ -1761,6 +2171,46 @@
       ]
     },
     "description": "PTR2E.Effect.Statuses.Descriptions.fear"
+  },
+  {
+    "id": "tormented",
+    "name": "PTR2E.Effect.Statuses.Labels.tormented",
+    "img": "icons/svg/terror.svg",
+    "type": "affliction",
+    "duration": {
+      "units": "turns",
+      "expiry": "turnEnd",
+      "value": 5
+    },
+    "system": {
+      "changes": [
+        {
+          "type": "roll-effect",
+          "label": "Tormented",
+          "key": "attack",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.disabledconditio",
+          "chance": 100,
+          "affects": "self",
+          "alterations": [
+            {
+              "method": 5,
+              "property": "effects.0.duration.turns",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "formula": null,
+      "type": null,
+      "removeOnRecall": false,
+      "removeAfterCombat": true,
+      "traits": [
+        "minor-affliction",
+        "attention",
+        "control"
+      ]
+    },
+    "description": "PTR2E.Effect.Statuses.Descriptions.tormented"
   },
   {
     "id": "leech",
@@ -1948,13 +2398,13 @@
         {
           "type": "basic",
           "key": "system.battleStats.evasion.stage",
-          "value": -1,
+          "value": -2,
           "method": 2
         },
         {
           "type": "basic",
           "key": "system.battleStats.accuracy.stage",
-          "value": -1,
+          "value": -2,
           "method": 2
         },
         {
@@ -1970,28 +2420,110 @@
           }
         },
         {
-          "type": "grant-item",
+          "type": "roll-option",
           "key": "",
-          "value": "Compendium.ptr2e.core-moves.Item.NJy3eYAmlcqfqIua",
+          "value": "grapple:dominant",
           "predicate": [],
-          "replaceSelf": false,
-          "allowDuplicate": false,
-          "onDeleteActions": {
-            "grantee": "detach",
-            "granter": "cascade"
-          }
+          "domain": "all",
+          "toggleable": true,
+          "count": false,
+          "state": false,
+          "alwaysActive": false,
+          "label": "Dominant in Grapple?",
+          "ignored": false,
+          "suboptions": [],
+          "method": 2
         },
         {
-          "type": "grant-item",
-          "key": "",
-          "value": "Compendium.ptr2e.core-moves.Item.YI7aL87CCQU797GH",
+          "type": "stage-modifier",
+          "key": "fling-actor-toss-attack-accuracy",
+          "value": 3,
+          "predicate": [
+            "grapple:dominant"
+          ],
+          "label": "Dominant Actor Toss (Acc)",
+          "ignored": false,
+          "hideIfDisabled": false,
+          "method": 2
+        },
+        {
+          "type": "stage-modifier",
+          "key": "fling-actor-toss-attack-crit",
+          "value": 1,
+          "predicate": [
+            "grapple:dominant"
+          ],
+          "label": "Dominant Actor Toss (Crit)",
+          "ignored": false,
+          "hideIfDisabled": false,
+          "method": 2
+        },
+        {
+          "type": "alter-attack",
+          "key": "fling-actor-toss-attack",
+          "value": "priority-30",
           "predicate": [],
-          "replaceSelf": false,
-          "allowDuplicate": false,
-          "onDeleteActions": {
-            "grantee": "detach",
-            "granter": "cascade"
-          }
+          "ignored": false,
+          "property": "traits",
+          "definition": [
+            "grapple:dominant"
+          ],
+          "method": 2
+        },
+        {
+          "type": "grant-effect",
+          "value": "bound",
+          "predicate": [
+            {
+              "not": "grapple:dominant"
+            }
+          ]
+        },
+        {
+          "type": "roll-effect",
+          "key": "attack",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.delaycondition00",
+          "predicate": [
+            {
+              "not": "grapple:dominant"
+            }
+          ],
+          "chance": 100,
+          "isFixedChance": true,
+          "affects": "self",
+          "alterations": [
+            {
+              "property": "system.amount",
+              "value": -25,
+              "method": 5
+            }
+          ],
+          "dontMerge": true,
+          "ignored": false,
+          "method": 2
+        },
+        {
+          "type": "roll-effect",
+          "key": "generic",
+          "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.delaycondition00",
+          "predicate": [
+            {
+              "not": "grapple:dominant"
+            }
+          ],
+          "chance": 100,
+          "isFixedChance": true,
+          "affects": "self",
+          "alterations": [
+            {
+              "property": "system.amount",
+              "value": -25,
+              "method": 5
+            }
+          ],
+          "dontMerge": true,
+          "ignored": false,
+          "method": 2
         }
       ],
       "removeOnRecall": true,
@@ -2140,19 +2672,43 @@
         {
           "type": "flat-modifier",
           "key": "attack-damage-percentile",
-          "value": "-((@effect.system.stacks * 15) + (max(0, (@effect.system.stacks - 2)) * 5) + (max(0, (@effect.system.stacks - 3)) * 10))"
+          "value": "max(-90,-10-20*@effect.system.stacks)"
         },
         {
           "type": "basic",
           "key": "system.modifiers.skills",
-          "value": "-((@effect.system.stacks * 0.15) + (max(0, (@effect.system.stacks - 2)) * 0.05) + (max(0, (@effect.system.stacks - 3)) * 0.10))",
+          "value": "max(-0.6,-0.15*@effect.system.stacks)",
           "method": 2
         },
         {
           "type": "basic",
-          "key": "system.attributes.spe.stage",
-          "value": "-(1 + (max(0, (@effect.system.stacks - 2)) * 1) + (max(0, (@effect.system.stacks - 3)) * 1))",
-          "method": 2
+          "key": "system.modifiers.speMultiplier",
+          "value": "min(@effect.system.stacks,4)*@actor.system.modifiers.speMultiplier*-0.2",
+          "phase": "initial",
+          "predicate": [],
+          "method": 2,
+          "priority": 99,
+          "ignored": false
+        },
+        {
+          "type": "basic",
+          "key": "system.modifiers.effectResistance",
+          "value": "max(-30,-10-5*@effect.system.stacks)",
+          "predicate": [],
+          "method": 2,
+          "priority": null,
+          "ignored": false,
+          "hideIfDisabled": false
+        },
+        {
+          "type": "basic",
+          "key": "system.modifiers.effectHitRate",
+          "value": "max(-70,-10-15*@effect.system.stacks)",
+          "predicate": [],
+          "method": 2,
+          "priority": null,
+          "ignored": false,
+          "hideIfDisabled": false
         },
         {
           "type": "alter-attack",
@@ -2180,36 +2736,6 @@
           "key": "system.modifiers.movement",
           "value": "-((max(0, (@effect.system.stacks - 2)) * 2) + (max(0, (@effect.system.stacks - 3)) * 1))",
           "method": 2
-        },
-        {
-          "type": "grant-effect",
-          "value": "unlucky",
-          "reevaluateOnUpdate": true,
-          "allowDuplicate": false,
-          "onDeleteActions": {
-            "grantee": "restrict",
-            "granter": "cascade"
-          },
-          "alterations": [
-            {
-              "method": 5,
-              "property": "type",
-              "value": "passive"
-            },
-            {
-              "method": 5,
-              "property": "duration.turns",
-              "value": 0
-            }
-          ],
-          "predicate": [
-            {
-              "gt": [
-                "{effect|system.stacks}",
-                1
-              ]
-            }
-          ]
         }
       ],
       "traits": [

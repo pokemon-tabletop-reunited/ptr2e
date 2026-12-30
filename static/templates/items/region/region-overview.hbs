@@ -1,0 +1,14 @@
+<section class="tab sheet-body {{tabs.overview.cssClass}}" data-tab="overview" data-group="sheet">
+  <div class="scroll">
+    <fieldset>
+      <legend>Scene Region</legend>
+      <p>Drag a scene region onto this sheet to store it for reuse or compendium storage.</p>
+      {{#if regionName}}
+        <p>Stored region: <strong>{{regionName}}</strong></p>
+      {{else}}
+        <p>No scene region is stored yet.</p>
+      {{/if}}
+      {{{enrichedDescription}}}
+    </fieldset>
+  </div>
+</section>

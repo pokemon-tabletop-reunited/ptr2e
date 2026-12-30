@@ -15,6 +15,7 @@ type ItemType =
     | "species"
     | "weapon"
     | "summon"
+    | "region"
     | "ptr2e-digimon-expansion.digimonSpecies";
 
 type BaseItemSourcePTR2e<

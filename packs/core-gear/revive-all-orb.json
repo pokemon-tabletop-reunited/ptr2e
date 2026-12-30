@@ -34,7 +34,7 @@
       "restorative",
       "wonder-orb"
     ],
-    "description": "All allies in the Room are healed of @Affliction[fainted], healing 1 Stack of @Affliction[weary] and have their HP set to 25%.",
+    "description": "<p>All allies in the Room heal @Tick[4] and are cured of 1 stack of @Affliction[weary].</p>",
     "quantity": 1,
     "slug": "revive-all-orb",
     "stack": 1,
@@ -49,9 +49,128 @@
       ],
       "notes": ""
     },
-    "actions": []
+    "actions": [
+      {
+        "name": "Revive All Orb",
+        "slug": "revive-all-orb",
+        "description": "<p>All allies in the Room heal @Tick[4] and are cured of 1 stack of @Affliction[weary].</p>",
+        "traits": [
+          "combat",
+          "consumable",
+          "restorative",
+          "wonder-orb"
+        ],
+        "type": "generic",
+        "img": "systems/ptr2e/img/icons/consumable_icon.webp",
+        "cost": {
+          "activation": "simple"
+        },
+        "range": {
+          "target": "field",
+          "distance": 10,
+          "unit": "m"
+        }
+      }
+    ],
+    "ammoType": []
   },
   "_id": "xVGVi27Pi9iGuKLq",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Revive All Orb",
+      "type": "passive",
+      "_id": "0124VywOsRdUiFa0",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "changes": [
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.4DlXFTVooz07YcDm",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.changes.0.value",
+                "value": 4
+              }
+            ],
+            "dontMerge": false,
+            "key": "revive-all-orb-generic",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.cleareffect00000",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.changes.0.key",
+                "value": "weary"
+              },
+              {
+                "method": 5,
+                "property": "system.changes.0.remove",
+                "value": "Stacks"
+              },
+              {
+                "method": 5,
+                "property": "system.changes.0.value",
+                "value": 1
+              }
+            ],
+            "dontMerge": false,
+            "key": "revive-all-orb-generic",
+            "method": 2,
+            "ignored": false
+          }
+        ],
+        "slug": null,
+        "traits": [],
+        "removeAfterCombat": true,
+        "removeOnRecall": false,
+        "removeAfterAttacking": false,
+        "removeAfterAttacked": false,
+        "stacks": 0
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "ptr2e",
+        "systemVersion": "1.7.10",
+        "createdTime": 1798414356538,
+        "modifiedTime": 1798414393632,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "folder": "4MbEHvhwmG5DYTkB"
 }

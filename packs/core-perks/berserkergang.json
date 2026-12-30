@@ -18,7 +18,7 @@
       {
         "name": "Berserkergang",
         "slug": "berserkergang",
-        "description": "<p>Trigger: The user enters combat.</p><p>Effect: The user uses Rage, targeting itself, as a Free Action and gains @Affliction[delay 30].</p>",
+        "description": "<p>When the user enters combat, they may spend @PP[-2] as a Free Action @Trait[interrupt] to gain @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy 2}.</p>",
         "traits": [
           "interrupt"
         ],
@@ -26,7 +26,8 @@
         "img": "systems/ptr2e/img/perk-icons/Combat.svg",
         "range": {
           "target": "self",
-          "unit": "m"
+          "unit": "m",
+          "distance": 10
         },
         "cost": {
           "activation": "free",
@@ -36,7 +37,7 @@
       }
     ],
     "slug": "berserkergang",
-    "description": "<p>When the user enters combat, they may spend @PP[-2] as a Free Action @Trait[interrupt] @Trait[flinch-30] and use @UUID[Compendium.ptr2e.core-moves.6OK8vhZYljL4X7cd]{Rage} as a Free Action, targeting itself with the Attack.</p>",
+    "description": "<p>When the user enters combat, they may spend @PP[-2] as a Free Action @Trait[interrupt] to gain @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy 2}.</p>",
     "traits": [],
     "prerequisites": [
       "item:move:rage"
@@ -71,7 +72,8 @@
         "tier": null
       }
     ],
-    "traitWebs": []
+    "traitWebs": [],
+    "regionEnabled": true
   },
   "img": "systems/ptr2e/img/perk-icons/Combat.svg",
   "effects": [
@@ -83,35 +85,29 @@
       "system": {
         "changes": [
           {
-            "type": "roll-effect",
-            "key": "berserkergang-generic",
-            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.delaycondition00",
-            "predicate": [],
-            "chance": 100,
-            "affects": "self",
-            "alterations": [
-              {
-                "property": "system.amount",
-                "value": 30,
-                "method": 5
-              }
-            ],
-            "label": "Berserkergang",
-            "priority": null,
-            "dontMerge": false,
-            "isFixedChance": true,
-            "ignored": false,
-            "method": 2
-          },
-          {
             "type": "roll-note",
             "key": "combat-enter",
             "value": "{actor|link} enters combat and may spend {item|actions.contents.0.cost.powerPoints} PP to use {item|link}!",
             "predicate": [],
             "visibility": null,
             "priority": null,
-            "ignored": false,
-            "method": 2
+            "phase": "initial",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.ziDJjN1fib2us61j",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "self",
+            "alterations": [],
+            "dontMerge": false,
+            "key": "berserkergang-generic",
+            "method": 2,
+            "ignored": false
           }
         ],
         "slug": null,
@@ -125,7 +121,9 @@
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
@@ -137,13 +135,17 @@
         "compendiumSource": "Compendium.ptr2e.core-perks.Item.lAzKGhCaE28Nk7gP.ActiveEffect.K8myFiH8KtoNqkyD",
         "duplicateSource": null,
         "exportSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
-        "systemVersion": "1.5.0.beta",
+        "systemVersion": "1.7.9",
         "createdTime": 1772814836989,
-        "modifiedTime": 1772814897930,
-        "lastModifiedBy": "Bk6N5iKyebvEVXhL"
-      }
+        "modifiedTime": 1797892258040,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "flags": {}
     }
   ],
   "_id": "AeHU57coP5PEfWhJ"

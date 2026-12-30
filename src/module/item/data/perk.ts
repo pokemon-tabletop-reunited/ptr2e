@@ -63,6 +63,38 @@ export default abstract class PerkSystem extends PerkExtension {
       global: new fields.BooleanField({ required: true, initial: true, label: "PTR2E.FIELDS.perk.global.label", hint: "PTR2E.FIELDS.perk.global.hint" }),
       webs: new fields.SetField(new fields.DocumentUUIDField({ type: "Item" }), { required: true, initial: [], label: "PTR2E.FIELDS.perk.webs.label", hint: "PTR2E.FIELDS.perk.webs.hint" }),
       traitWebs: new fields.SetField(new SlugField(), { required: true, initial: [], label: "PTR2E.FIELDS.perk.traitWebs.label", hint: "PTR2E.FIELDS.perk.traitWebs.hint" }),
+      regionUuid: new fields.DocumentUUIDField({
+        required: false,
+        nullable: true,
+        initial: null,
+        type: "Item",
+        label: "PTR2E.Perk.regionUuid.label",
+        hint: "PTR2E.Perk.regionUuid.hint",
+      }),
+      regionMode: new fields.StringField<"projection" | "deploy", "projection" | "deploy", true, true, true>({
+        required: true,
+        nullable: true,
+        initial: null,
+        choices: {
+          projection: "PTR2E.Perk.regionMode.projection",
+          deploy: "PTR2E.Perk.regionMode.deploy",
+        },
+        label: "PTR2E.Perk.regionMode.label",
+        hint: "PTR2E.Perk.regionMode.hint",
+      }),
+      regionEnabled: new fields.BooleanField({
+        required: true,
+        initial: true,
+        label: "PTR2E.Perk.regionEnabled.label",
+        hint: "PTR2E.Perk.regionEnabled.hint",
+      }),
+      regionActionSlug: new fields.StringField({
+        required: false,
+        nullable: true,
+        initial: null,
+        label: "PTR2E.Perk.regionActionSlug.label",
+        hint: "PTR2E.Perk.regionActionSlug.hint",
+      }),
 
       nodes: new fields.ArrayField(
         new fields.SchemaField({
@@ -395,6 +427,10 @@ interface PerkSchema extends foundry.data.fields.DataSchema, PerkSystemSchemaExt
   variant: foundry.data.fields.StringField<"multi" | "tiered", "multi" | "tiered", true, true, true>;
   mode: foundry.data.fields.StringField<"shared" | "individual" | "replace" | "coexist", "shared" | "individual" | "replace" | "coexist", true, true, true>;
   global: foundry.data.fields.BooleanField<boolean, boolean, true, false, true>;
+  regionUuid: foundry.data.fields.DocumentUUIDField<string, false, true, true>;
+  regionMode: foundry.data.fields.StringField<"projection" | "deploy", "projection" | "deploy", true, true, true>;
+  regionEnabled: foundry.data.fields.BooleanField<boolean, boolean, true, false, true>;
+  regionActionSlug: foundry.data.fields.StringField<string, string, false, true, true>;
   webs: foundry.data.fields.SetField<
     foundry.data.fields.DocumentUUIDField<string, true, false, true>,
     string[],
@@ -482,6 +518,10 @@ export type PerkSource = BaseItemSourcePTR2e<"perk", PerkSystemSource>;
 interface PerkSystemSource extends Omit<ItemSystemSource, "container"> {
   prerequisites: string[];
   cost: number;
+  regionUuid?: string | null;
+  regionMode?: "projection" | "deploy" | null;
+  regionEnabled?: boolean;
+  regionActionSlug?: string | null;
 
   node: {
     y: number;

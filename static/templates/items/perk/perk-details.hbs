@@ -78,6 +78,35 @@
       {{formField fields.description enriched=enrichedDescription value=source.system.description toggled=true localize=true}}
     </fieldset>
     <fieldset>
+      <legend>{{localize "PTR2E.Perk.regionProjection.legend"}}</legend>
+      {{#if regionItemName}}
+        <p>{{localize "PTR2E.Perk.regionProjection.selected"}} <strong>{{regionItemName}}</strong></p>
+      {{else}}
+        <p>{{localize "PTR2E.Perk.regionProjection.none"}}</p>
+      {{/if}}
+      <button type="button" data-action="select-region-item">{{localize "PTR2E.Perk.regionProjection.select"}}</button>
+      {{#if regionItemName}}
+        <button type="button" data-action="clear-region-item">{{localize "PTR2E.Perk.regionProjection.clear"}}</button>
+        {{formField fields.regionMode value=source.system.regionMode localize=true}}
+        {{#if (eq source.system.regionMode "projection")}}
+          {{formField fields.regionEnabled value=source.system.regionEnabled localize=true}}
+        {{else if (eq source.system.regionMode "deploy")}}
+          <div class="form-group">
+            <label>{{localize "PTR2E.Perk.regionActionSlug.label"}}</label>
+            <div class="form-fields">
+              <select name="system.regionActionSlug">
+                <option value="">{{localize "PTR2E.Perk.regionActionSlug.none"}}</option>
+                {{#each regionActions as |action|}}
+                  <option value="{{action.slug}}" {{#if (eq action.slug ../source.system.regionActionSlug)}}selected{{/if}}>{{action.name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <p class="hint">{{localize "PTR2E.Perk.regionActionSlug.hint"}}</p>
+          </div>
+        {{/if}}
+      {{/if}}
+    </fieldset>
+    <fieldset>
       <legend>
         Publication Details
       </legend>

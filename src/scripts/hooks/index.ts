@@ -6,6 +6,7 @@ import { DropCanvasData } from "./drop-canvas-data.ts";
 import { ChatContext } from "./chat-context.ts";
 import { GearColor } from "./gear-color.ts";
 import { Sockets } from "../sockets/socket.ts";
+import { ItemRegionProjection } from "@item/region-projection.ts";
 
 export const PTRHooks = {
     listen() {
@@ -17,7 +18,8 @@ export const PTRHooks = {
             DropCanvasData,
             ChatContext,
             GearColor,
-            Sockets
+            Sockets,
+            ItemRegionProjection
         ]
         for (const listener of listeners) listener.listen();
     }

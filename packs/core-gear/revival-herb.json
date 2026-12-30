@@ -52,9 +52,128 @@
       ],
       "notes": ""
     },
-    "actions": []
+    "actions": [
+      {
+        "name": "Revival Herb",
+        "slug": "revival-herb",
+        "description": "<p>The target recovers @Tick[16] and reduces their @Affliction[weary] stacks by 1. May not be used in combat.</p>",
+        "traits": [
+          "restorative",
+          "consumable",
+          "natural",
+          "healing"
+        ],
+        "type": "generic",
+        "img": "systems/ptr2e/img/item-icons/revival herb.webp",
+        "cost": {
+          "activation": "free"
+        },
+        "range": {
+          "target": "creature",
+          "distance": 1,
+          "unit": "m"
+        }
+      }
+    ],
+    "ammoType": []
   },
   "_id": "TFpBTVjfKyFSa1Uc",
-  "effects": [],
+  "effects": [
+    {
+      "name": "Revival Herb",
+      "type": "passive",
+      "_id": "CevOOgJJk4NUuWBk",
+      "img": "icons/svg/aura.svg",
+      "system": {
+        "changes": [
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.4DlXFTVooz07YcDm",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.changes.0.value",
+                "value": 16
+              }
+            ],
+            "dontMerge": false,
+            "key": "revival-herb-generic",
+            "method": 2,
+            "ignored": false
+          },
+          {
+            "type": "roll-effect",
+            "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.cleareffect00000",
+            "phase": "initial",
+            "predicate": [],
+            "chance": 100,
+            "isFixedChance": true,
+            "affects": "target",
+            "alterations": [
+              {
+                "method": 5,
+                "property": "system.changes.0.key",
+                "value": "weary"
+              },
+              {
+                "method": 5,
+                "property": "system.changes.0.remove",
+                "value": "Stacks"
+              },
+              {
+                "method": 5,
+                "property": "system.changes.0.value",
+                "value": 1
+              }
+            ],
+            "dontMerge": false,
+            "key": "revival-herb-generic",
+            "method": 2,
+            "ignored": false
+          }
+        ],
+        "slug": null,
+        "traits": [],
+        "removeAfterCombat": true,
+        "removeOnRecall": false,
+        "removeAfterAttacking": false,
+        "removeAfterAttacked": false,
+        "stacks": 0
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "ptr2e",
+        "systemVersion": "1.7.10",
+        "createdTime": 1798414235627,
+        "modifiedTime": 1798414265109,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
   "folder": "fWXwbB0LHCXeB5EW"
 }

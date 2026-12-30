@@ -53,9 +53,9 @@ export class EXPTracker extends foundry.applications.api.HandlebarsApplicationMi
           if(character.effects.get("loafingcondition")) return acc;
           const newTotal = character.system.advancement.experience.current + total;
           const levelUp = character.system.advancement.experience.next <= newTotal;
-          acc.undoData.push({ _id: character.id, "system.advancement.experience.current": character.system.advancement.experience.current });
+          acc.undoData.push({ _id: character.id ?? character._id, "system.advancement.experience.current": character.system.advancement.experience.current });
           acc.updates.push({
-            _id: character.id,
+            _id: character.id ?? character._id,
             "system.advancement.experience.current": newTotal
           });
           acc.messages.push({ link: character.link, new: newTotal, old: character.system.advancement.experience.current, levelUp });
@@ -100,9 +100,9 @@ export class EXPTracker extends foundry.applications.api.HandlebarsApplicationMi
         const { updates, messages, undoData } = characters.reduce((acc, character) => {
           const newTotal = character.system.advancement.experience.current + total;
           const levelUp = character.system.advancement.experience.next <= newTotal;
-          acc.undoData.push({ _id: character.id, "system.advancement.experience.current": character.system.advancement.experience.current });
+          acc.undoData.push({ _id: character.id ?? character._id, "system.advancement.experience.current": character.system.advancement.experience.current });
           acc.updates.push({
-            _id: character.id,
+            _id: character.id ?? character._id,
             "system.advancement.experience.current": newTotal
           });
           acc.messages.push({ link: character.link, new: newTotal, old: character.system.advancement.experience.current, levelUp });

@@ -4,12 +4,12 @@
   "system": {
     "prerequisites": [],
     "cost": 3,
-    "description": "<p>While @Affliction[enraged], the user has a 30% chance to gain +1 SPD Stage for 5 Activations when resolving a Physical- or Special-Category Attack.</p>",
+    "description": "<p>While in @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy}, the user has a 30% chance to gain +1 SPD Stage for 5 Activations when resolving a Physical- or Special-Category Attack.</p>",
     "actions": [
       {
         "name": "Frenzied Assault",
         "slug": "frenzied-assault",
-        "description": "<p>While @Affliction[enraged], the user has a 30% chance to gain +1 SPD Stage for 5 Activations when resolving a Physical- or Special-Category Attack.</p>",
+        "description": "<p>While in @UUID[Compendium.ptr2e.core-effects-new.ziDJjN1fib2us61j]{Frenzy}], the user has a 30% chance to gain +1 SPD Stage for 5 Activations when resolving a Physical- or Special-Category Attack.</p>",
         "cost": {
           "activation": "free"
         },
@@ -18,7 +18,8 @@
         "img": "systems/ptr2e/img/perk-icons/Combat.svg",
         "range": {
           "target": "self",
-          "unit": "m"
+          "unit": "m",
+          "distance": 10
         }
       }
     ],
@@ -67,7 +68,8 @@
       ],
       "notes": ""
     },
-    "traitWebs": []
+    "traitWebs": [],
+    "regionEnabled": true
   },
   "_id": "IMn0UktiyUWZXQty",
   "img": "systems/ptr2e/img/perk-icons/Combat.svg",
@@ -84,7 +86,7 @@
             "key": "damaging-attack",
             "value": "Compendium.ptr2e.core-effects-new.ActiveEffect.XeiSuS3APUcN0MLM",
             "predicate": [
-              "effect:affliction:enraged"
+              "effect:frenzy"
             ],
             "chance": 30,
             "affects": "self",
@@ -92,8 +94,9 @@
             "alterations": [],
             "dontMerge": false,
             "isFixedChance": false,
-            "ignored": false,
-            "method": 2
+            "phase": "initial",
+            "method": 2,
+            "ignored": false
           }
         ],
         "slug": null,
@@ -107,7 +110,9 @@
       "disabled": false,
       "duration": {
         "units": "turns",
-        "value": null
+        "value": null,
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
@@ -118,14 +123,18 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "13.351",
+        "coreVersion": "14.369",
         "systemId": "ptr2e",
-        "systemVersion": "1.5.0.beta",
-        "createdTime": null,
-        "modifiedTime": 1772815323036,
-        "lastModifiedBy": "Bk6N5iKyebvEVXhL",
+        "systemVersion": "1.7.9",
+        "createdTime": 1797892983890,
+        "modifiedTime": 1797892993822,
+        "lastModifiedBy": "VGuCUKsxs9UY3xDR",
         "exportSource": null
-      }
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "flags": {}
     }
   ],
   "folder": "zrVtKATNxzLNxTUa"
