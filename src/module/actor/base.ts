@@ -1346,7 +1346,7 @@ class ActorPTR2e<
     }
 
     if (isAcePerishing) {
-      const weary = await fu.fromUuid<ActiveEffectPTR2e>("Compendium.ptr2e.core-effects.Item.wearyconditiitem");
+      const weary = await fu.fromUuid<ActiveEffectPTR2e>("Compendium.ptr2e.core-effects-new.ActiveEffect.wearyconditiitem");
       if (weary) {
         batch.push({
           action: "create",
