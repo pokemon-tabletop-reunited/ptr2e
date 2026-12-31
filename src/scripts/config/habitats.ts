@@ -123,5 +123,15 @@ export const Habitats = {
     "name": "Ruins and Cemeteries",
     "slug": "ruin",
     "description": "Ruins and cemeteries are an odd habitat; they are associated with humans, but they are remnants of past activity rather than current events. The Pokémon that dwell here, often Ghost- or Psychic-types, are frequently associated with the supernatural, as if they can detect something about their surroundings that science and humanity cannot."
+  },
+  "sky": {
+    "name": "Sky",
+    "slug": "sky",
+    "description": "The open sky is home to Pokémon that spend much of their lives flying high above the ground. Strong winds and the scarcity of places to rest make this habitat best suited to Pokémon adapted for sustained flight. Flying-types are common here, alongside species that glide, soar, or live among the clouds."
+  },
+  "space": {
+    "name": "Space",
+    "slug": "space",
+    "description": "The vastness of deep space, the surface of moons, and asteroid belts are extreme habitats, with no breathable atmosphere, near-zero gravity, and temperatures that shift between intense heat and cold. Pokémon found here are uniquely suited to survive without the hospitable conditions of a planet's surface, often through unusual biology or psychic powers. Psychic-, Fairy-, and Rock-types are among the species most associated with this alien environment."
   }
 }
